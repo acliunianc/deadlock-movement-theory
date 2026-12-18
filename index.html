@@ -808,14 +808,14 @@
       <div class="board-intro">
         <p class="sec-label">板块 B</p>
         <h1>实操</h1>
-        <p class="sec-desc" style="margin-bottom:0;">在中间区域<strong style="color:var(--vel)">点击开始</strong>，鼠标左右移动转向；<strong style="color:var(--vel)">R</strong> 重置。WASD 控制愿望方向。</p>
+        <p class="sec-desc" style="margin-bottom:0;">在中间区域<strong style="color:var(--vel)">点击开始</strong>。视角永远朝前（跟拍角色）；转鼠标时地面网格在转，用 2D 模拟 3D 转向。<strong style="color:var(--vel)">R</strong> 重置。</p>
       </div>
 
     <!-- 横移模拟 -->
     <section id="sim">
       <p class="sec-label">01 · 手感实验室</p>
       <h2>空中横移模拟器</h2>
-      <p class="sec-desc">点击中央开练。WASD 相对镜头；判定看愿望方向与<strong>速度矢量</strong>的夹角。只有 80°~90° 加速；&lt;80° 按键完全无效。持续加速靠鼠标追窗口。</p>
+      <p class="sec-desc">点击中央开练。摄像机始终朝前，角色固定在画面中心；鼠标左右转视角时，地上网格跟着转。WASD 相对镜头；只有愿望与速度夹角在 80°~90° 才加速。</p>
 
       <div class="sim-arena">
         <div class="sim-stage" id="sim-stage">
@@ -871,7 +871,7 @@
         </div>
 
         <div class="sim-tips">
-          <p class="tip">按文档：&lt;80° <strong>完全锁死</strong>（方向键零影响）；只有 80°~90° 能加速，且最多补约 80/50。速度越快，这点补速对方向的影响越小——所以要转鼠标追窗口。</p>
+          <p class="tip"><strong>速度越低，方向键越好使</strong>：静止时按 A/D 会向镜头左/右加速平移（大约到 80 u/s）。速度越高，同样补速对方向的影响越小；高速下夹角过小会锁死——所以要转鼠标追窗口。</p>
           <p class="tip">口诀：<strong>速度慢 → 鼠标转快；速度快 → 鼠标转慢</strong>。</p>
         </div>
       </div>
@@ -1224,9 +1224,9 @@
       const overlay = document.getElementById("sim-overlay");
       const runStateEl = document.getElementById("sim-run-state");
       const keys = { a: false, d: false, w: false, s: false };
-      let yaw = -Math.PI / 2; // facing up initially
+      let yaw = -Math.PI / 2; // 世界朝向；画面上镜头永远朝「前」
       let vx = 0, vy = -400; // 默认中高速：空中控制对方向影响更小
-      let px = canvas.width / 2, py = canvas.height / 2;
+      let px = 0, py = 0; // 世界坐标，角色始终画在屏幕中心
       let lastX = null;
       let lastZone = "lock";
       let lastTheta = null;
@@ -1236,12 +1236,24 @@
       const AIR_ACCEL_LOW = 80;
       const AIR_ACCEL_HIGH = 50;
       const SPEED_THRESH = 700;
-      // 鼠标转速：刻意偏低，方便钉在 10° 窗口里，避免甩视角像瞬转
-      const MOUSE_YAW_SENS = 0.0032;
       // 空中控制补速速率（相对 wishSpeed）：越低，速度矢量偏转越柔
       const AIR_ACCEL_RATE = 1.1;
       // 速度方向每秒最多偏转多少度（防止键+鼠叠加拧过头）
       const MAX_VEL_TURN_DEG = 22;
+
+      /**
+       * 鼠标灵敏度（弧度 / CSS 像素）：
+       * 光标从「浏览器窗口」最左移到最右，累计 clientX 位移 ≈ innerWidth → 正好转 1 圈。
+       * 注意：不要用 screen.width（通常比窗口大），否则按窗口滑会转不满；
+       * 也不要用画布宽度（更窄），否则同样滑动会转超过一圈。
+       */
+      function yawTravelWidth() {
+        return Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1920);
+      }
+
+      function yawSensPerPixel() {
+        return TAU / yawTravelWidth();
+      }
 
       function airAccelCap(speed) {
         return speed > SPEED_THRESH ? AIR_ACCEL_HIGH : AIR_ACCEL_LOW;
@@ -1264,8 +1276,8 @@
       function reset() {
         yaw = -Math.PI / 2;
         vx = 0; vy = -400;
-        px = canvas.width / 2;
-        py = canvas.height / 2;
+        px = 0;
+        py = 0;
         keys.a = keys.d = keys.w = keys.s = false;
         syncKeys();
         everStarted = false;
@@ -1338,9 +1350,10 @@
           lastX = e.clientX;
           return;
         }
+        // 用 clientX 差分：从窗口左滑到右时，累计 dx 正好 ≈ innerWidth
         const dx = e.clientX - lastX;
         lastX = e.clientX;
-        yaw += dx * MOUSE_YAW_SENS;
+        yaw += dx * yawSensPerPixel();
       });
 
       function startFromClick(e) {
@@ -1376,18 +1389,17 @@
       }
 
       /**
-       * 严格按文档：
-       * - 空中控制约 80（>700 为 50），沿愿望方向最多补这么多
-       * - 速度越快，同样 +80 对速度方向的偏转越小（atan(80/speed)）
-       * - <80° 完全锁死：零影响；80°~90° 加速；>90° 减速
-       * 没有「强行转向」——那是错的。
+       * 文档要点：
+       * - 空中控制额度约 80（>700 为 50）：沿愿望方向最多补这么多
+       * - 速度越快，同样 +80 对方向偏转越小 → 低速操控感更强
+       * - 「<80° 锁死」是高速现象：|v|cosθ ≥ 额度 时补不动；低速/静止时按方向键就能往该侧加速
+       * - 静止按 A/D：相当于向镜头左/右加速平移（最高约到 80）
        */
       function airAccelerate(wishX, wishY, wishSpeed, dt) {
         const currentSpeed = vx * wishX + vy * wishY;
         const addSpeed = wishSpeed - currentSpeed;
         if (addSpeed <= 0) return 0;
 
-        // 缓慢补齐额度，避免一瞬间把速度矢量拧一大截
         const accelSpeed = Math.min(addSpeed, wishSpeed * AIR_ACCEL_RATE * dt);
         const oldAng = Math.atan2(vy, vx);
         const oldSp = Math.hypot(vx, vy);
@@ -1395,8 +1407,8 @@
         vx += wishX * accelSpeed;
         vy += wishY * accelSpeed;
 
-        // 限制速度方向偏转幅度（游戏里键+鼠几乎拧不出 180°）
-        if (oldSp > 1e-3) {
+        // 高速时限制拧转；近静止不限制，否则低速平移手感发闷
+        if (oldSp > wishSpeed) {
           const newSp = Math.hypot(vx, vy);
           const newAng = Math.atan2(vy, vx);
           const dAng = normAngle(newAng - oldAng);
@@ -1419,60 +1431,188 @@
         lastZone = "lock";
 
         if (wish) {
-          const theta = speed0 > 1e-3 ? deg(angDiff(wish.ang, velAng)) : 0;
+          // 近静止时用「愿望相对镜头」显示夹角，避免假速度角造成误导
+          const theta = speed0 > 1e-3
+            ? deg(angDiff(wish.ang, velAng))
+            : deg(angDiff(wish.ang, yaw));
           lastTheta = theta;
           const control = airAccelCap(speed0);
+          const speedBefore = speed0;
 
-          if (theta < 80) {
-            // 文档：完全无效
-            lastZone = "lock";
-          } else if (theta <= 90) {
-            airAccelerate(wish.x, wish.y, control, dt);
-            lastZone = "accel";
-          } else {
-            // >90° 减速：保留惩罚，但不要一帧抽干导致「掉头感」
-            airAccelerate(wish.x, wish.y, control, dt);
+          // 用投影锁死，而不是写死 <80°：
+          // 高速 + 夹角够小 → 投影已满 → 按键无效（文档里的锁定锥）
+          // 低速/静止 → 投影不足 → 按 A 就会往左加速
+          const added = airAccelerate(wish.x, wish.y, control, dt);
+          const speedAfter = Math.hypot(vx, vy);
+
+          if (theta > 90.01) {
             const brake = Math.min(0.85, (theta - 90) / 45) * 1.15 * dt;
             vx *= Math.max(0, 1 - brake);
             vy *= Math.max(0, 1 - brake);
             lastZone = "brake";
+          } else if (added <= 1e-6) {
+            lastZone = "lock";
+          } else if (speedAfter > speedBefore + 0.05 || speedBefore < control) {
+            lastZone = "accel";
+          } else {
+            lastZone = "accel";
           }
         }
 
-        // 屏幕位移缩放偏低，轨迹曲率看起来更接近游戏
-        px += vx * dt * 0.28;
-        py += vy * dt * 0.28;
+        // 世界位移；角色永远画在屏幕中心，靠网格滚动体现移动
+        px += vx * dt * 0.55;
+        py += vy * dt * 0.55;
+      }
 
-        if (px < 40) px = canvas.width - 40;
-        if (px > canvas.width - 40) px = 40;
-        if (py < 40) py = canvas.height - 40;
-        if (py > canvas.height - 40) py = 40;
+      // 世界方向 → 屏幕方向：镜头前永远朝画面上方
+      function toScreenAng(worldAng) {
+        return worldAng - yaw - Math.PI / 2;
+      }
+
+      function drawGroundGrid(cx, cy) {
+        const GRID = 72;
+        const extent = 1600;
+        ctx.save();
+        // 摄像机跟拍：先放到角色，再旋转使「朝向」变成屏幕上方，再回到世界原点
+        ctx.translate(cx, cy);
+        ctx.rotate(-Math.PI / 2 - yaw);
+        ctx.translate(-px, -py);
+
+        // 地面底色
+        ctx.fillStyle = "#0a1016";
+        ctx.fillRect(px - extent, py - extent, extent * 2, extent * 2);
+
+        const x0 = Math.floor((px - extent) / GRID) * GRID;
+        const y0 = Math.floor((py - extent) / GRID) * GRID;
+        const x1 = px + extent;
+        const y1 = py + extent;
+
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(160, 190, 210, 0.14)";
+        for (let x = x0; x <= x1; x += GRID) {
+          ctx.beginPath();
+          ctx.moveTo(x, y0);
+          ctx.lineTo(x, y1);
+          ctx.stroke();
+        }
+        for (let y = y0; y <= y1; y += GRID) {
+          ctx.beginPath();
+          ctx.moveTo(x0, y);
+          ctx.lineTo(x1, y);
+          ctx.stroke();
+        }
+
+        // 加粗主轴网格，方便看出场景在转
+        ctx.strokeStyle = "rgba(240, 160, 48, 0.18)";
+        ctx.lineWidth = 2;
+        const major = GRID * 4;
+        const mx0 = Math.floor((px - extent) / major) * major;
+        const my0 = Math.floor((py - extent) / major) * major;
+        for (let x = mx0; x <= x1; x += major) {
+          ctx.beginPath();
+          ctx.moveTo(x, y0);
+          ctx.lineTo(x, y1);
+          ctx.stroke();
+        }
+        for (let y = my0; y <= y1; y += major) {
+          ctx.beginPath();
+          ctx.moveTo(x0, y);
+          ctx.lineTo(x1, y);
+          ctx.stroke();
+        }
+
+        // 地标按大格铺开，跟着视野走，不会一移动就没
+        const markStep = GRID * 5;
+        const labels = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        const mx0m = Math.floor((px - extent) / markStep) * markStep;
+        const my0m = Math.floor((py - extent) / markStep) * markStep;
+        for (let gx = mx0m; gx <= x1; gx += markStep) {
+          for (let gy = my0m; gy <= y1; gy += markStep) {
+            // 用格子坐标做稳定伪随机，同一格永远同一字母/偏移
+            const hx = Math.floor(gx / markStep);
+            const hy = Math.floor(gy / markStep);
+            const h = Math.abs((hx * 73856093) ^ (hy * 19349663)) >>> 0;
+            if (h % 3 === 0) continue; // 疏一点
+            const ox = ((h % 17) - 8) * 3;
+            const oy = (((h >> 4) % 17) - 8) * 3;
+            const mx = gx + ox;
+            const my = gy + oy;
+            const label = labels[h % labels.length];
+            ctx.beginPath();
+            ctx.moveTo(mx, my - 26);
+            ctx.lineTo(mx + 20, my + 16);
+            ctx.lineTo(mx - 20, my + 16);
+            ctx.closePath();
+            ctx.fillStyle = "rgba(62, 207, 191, 0.16)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(62, 207, 191, 0.55)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = "rgba(232, 238, 244, 0.75)";
+            ctx.font = "700 13px 'IBM Plex Mono', monospace";
+            ctx.fillText(label, mx - 4, my + 6);
+          }
+        }
+
+        // 罗盘始终绕着角色（世界方向固定，转视角时 N 在画面上转）
+        const compassR = 200;
+        const dirs = [
+          { a: -Math.PI / 2, t: "N" },
+          { a: 0, t: "E" },
+          { a: Math.PI / 2, t: "S" },
+          { a: Math.PI, t: "W" },
+        ];
+        ctx.strokeStyle = "rgba(240, 160, 48, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(px, py, compassR, 0, TAU);
+        ctx.stroke();
+        ctx.font = "700 18px 'Oswald', sans-serif";
+        for (const d of dirs) {
+          const tx = px + Math.cos(d.a) * compassR;
+          const ty = py + Math.sin(d.a) * compassR;
+          ctx.fillStyle = d.t === "N" ? "#f0a030" : "rgba(232,238,244,0.8)";
+          ctx.fillText(d.t, tx - 7, ty + 6);
+          ctx.beginPath();
+          ctx.moveTo(px + Math.cos(d.a) * (compassR - 20), py + Math.sin(d.a) * (compassR - 20));
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+        }
+
+        ctx.restore();
       }
 
       function draw() {
         const w = canvas.width, h = canvas.height;
+        const cx = w / 2;
+        const cy = h * 0.58; // 略偏下，更像跟拍视角
         ctx.clearRect(0, 0, w, h);
+        // 整屏地面：俯视跟拍，转镜头 = 网格转（2D 模拟 3D）
+        drawGroundGrid(cx, cy);
 
-        ctx.strokeStyle = "rgba(180,200,220,0.05)";
-        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
-        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+        // 近处暗角，强化「镜头」感
+        const vig = ctx.createRadialGradient(cx, cy, h * 0.15, cx, cy, h * 0.75);
+        vig.addColorStop(0, "rgba(0,0,0,0)");
+        vig.addColorStop(1, "rgba(0,0,0,0.45)");
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
 
         const speed = Math.hypot(vx, vy);
         const velAng = speed > 5 ? Math.atan2(vy, vx) : yaw;
+        const velScreen = toScreenAng(velAng);
+        const faceScreen = toScreenAng(yaw); // 永远朝上 ≈ -π/2
+        const rightScreen = toScreenAng(yaw + Math.PI / 2);
 
-        // window sectors relative to velocity at player
-        const R = 90;
+        // 加速窗口：相对速度矢量（已转换到镜头空间）
+        const R = 100;
         for (const s of [-1, 1]) {
-          sector(ctx, px, py, R, velAng + rad(s * 80), velAng + rad(s * 90), "rgba(61,214,140,0.22)");
+          sector(ctx, cx, cy, R, velScreen + rad(s * 80), velScreen + rad(s * 90), "rgba(61,214,140,0.22)");
         }
 
-        drawArrow(ctx, px, py, velAng, Math.min(130, 40 + speed * 0.12), "#f0a030", 3, "速度矢量", 1);
-        drawArrow(ctx, px, py, yaw, 78, "#3ecfbf", 2.5, "镜头前(W)", -1);
-
-        // 视角右轴（D）：强调方向键相对镜头，不是相对速度/地图
-        const { right } = viewBasis();
-        ctx.globalAlpha = 0.7;
-        drawArrow(ctx, px, py, Math.atan2(right.y, right.x), 56, "#9ec5ff", 1.6, "镜头右(D)", 1);
+        drawArrow(ctx, cx, cy, velScreen, Math.min(140, 48 + speed * 0.1), "#f0a030", 3, "速度矢量", 1);
+        drawArrow(ctx, cx, cy, faceScreen, 70, "#3ecfbf", 2.5, "镜头前", -1);
+        ctx.globalAlpha = 0.65;
+        drawArrow(ctx, cx, cy, rightScreen, 52, "#9ec5ff", 1.6, "右(D)", 1);
         ctx.globalAlpha = 1;
 
         const wish = wishDir();
@@ -1482,27 +1622,38 @@
           if (keys.a) parts.push("A");
           if (keys.s) parts.push("S");
           if (keys.d) parts.push("D");
-          const wishLabel = parts.length ? `愿望 ${parts.join("+")}` : "愿望";
-          drawArrow(ctx, px, py, wish.ang, 96, "#7eb8ff", 2.8, wishLabel, -1);
+          drawArrow(ctx, cx, cy, toScreenAng(wish.ang), 92, "#7eb8ff", 2.8, parts.length ? `愿望 ${parts.join("+")}` : "愿望", -1);
         }
 
-        // body
+        // 角色：永远朝画面上方（跟拍，不随 yaw 转模型）
         ctx.save();
-        ctx.translate(px, py);
-        ctx.rotate(yaw);
+        ctx.translate(cx, cy);
         ctx.beginPath();
-        ctx.moveTo(16, 0);
-        ctx.lineTo(-10, 10);
-        ctx.lineTo(-6, 0);
-        ctx.lineTo(-10, -10);
+        ctx.moveTo(0, -18);
+        ctx.lineTo(12, 14);
+        ctx.lineTo(0, 8);
+        ctx.lineTo(-12, 14);
         ctx.closePath();
         ctx.fillStyle = "#e8eef4";
         ctx.fill();
+        ctx.strokeStyle = "rgba(240,160,48,0.7)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        // 准心
+        ctx.strokeStyle = "rgba(232,238,244,0.35)";
+        ctx.beginPath();
+        ctx.moveTo(0, -36); ctx.lineTo(0, -26);
+        ctx.stroke();
         ctx.restore();
 
         ctx.fillStyle = "#8a9aab";
         ctx.font = "500 12px 'IBM Plex Mono', monospace";
-        ctx.fillText(running ? "WASD=相对镜头 · 鼠标转向 · R重置" : "点击开始", 16, 24);
+        ctx.fillText(running ? "跟拍视角 · 转鼠标=场景转 · WASD · R重置" : "点击开始", 16, 24);
+        ctx.fillStyle = "rgba(62,207,191,0.7)";
+        ctx.fillText("镜头前 ↑", cx - 28, 36);
+        ctx.fillStyle = "rgba(138,154,171,0.75)";
+        ctx.font = "500 11px 'IBM Plex Mono', monospace";
+        ctx.fillText(`鼠标：浏览器宽 ${Math.round(yawTravelWidth())}px = 转 1 圈（看罗盘 N）`, 16, 44);
 
         // HUD update
         if (lastTheta == null) {
