@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deadlock 空中控制实验室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #0c1014;
+      --bg-1: #141a21;
+      --bg-2: #1c2430;
+      --line: rgba(180, 200, 220, 0.12);
+      --text: #e8eef4;
+      --muted: #8a9aab;
+      --vel: #f0a030;
+      --face: #3ecfbf;
+      --wish: #7eb8ff;
+      --good: #3dd68c;
+      --bad: #ff6b6b;
+      --warn: #f0c040;
+      --panel: rgba(20, 28, 38, 0.82);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "IBM Plex Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 90% 50% at 10% -10%, rgba(240, 160, 48, 0.08), transparent 50%),
+        radial-gradient(ellipse 70% 40% at 90% 10%, rgba(62, 207, 191, 0.06), transparent 45%),
+        linear-gradient(180deg, #0a0e12 0%, var(--bg-0) 40%, #0e141a 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black, transparent);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    /* —— Hero —— */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 0 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .brand {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(2.6rem, 8vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fff 20%, var(--vel) 55%, var(--face) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      margin-top: 1.1rem;
+      max-width: 34rem;
+      font-size: 1.1rem;
+      color: #b8c4d0;
+    }
+
+    .hero-lead strong { color: #fff; font-weight: 600; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.15rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--vel);
+      color: #1a1208;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(180, 200, 220, 0.25);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover { border-color: var(--face); color: var(--face); }
+
+    .scroll-hint {
+      margin-top: 3rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    /* —— Mode switch —— */
+    .mode-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      padding: 0.75rem 0;
+      margin: 0 0 2rem;
+      background: linear-gradient(180deg, rgba(12, 16, 20, 0.97), rgba(12, 16, 20, 0.88));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      background: var(--bg-1);
+      border-radius: 5px;
+      border: 1px solid var(--line);
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .mode-tab:hover { color: var(--text); }
+    .mode-tab.active {
+      background: var(--vel);
+      color: #1a1208;
+    }
+
+    .mode-sub {
+      display: none;
+      gap: 0.25rem;
+      overflow-x: auto;
+      flex: 1;
+    }
+
+    .mode-sub.is-on { display: flex; }
+
+    .mode-sub a {
+      flex: 0 0 auto;
+      padding: 0.4rem 0.75rem;
+      border-radius: 3px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .mode-sub a:hover, .mode-sub a.active {
+      color: var(--text);
+      background: var(--bg-2);
+    }
+
+    .board { display: none; }
+    .board.is-on { display: block; animation: fadeUp 0.45s ease both; }
+
+    .board-intro {
+      margin-bottom: 2rem;
+      max-width: 36rem;
+    }
+
+    .board-intro h1 {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .sim-arena {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .sim-stage {
+      position: relative;
+      width: min(100%, 860px);
+      margin: 0 auto;
+      border: 1px solid rgba(240, 160, 48, 0.28);
+      border-radius: 6px;
+      box-shadow: 0 0 0 1px rgba(180, 200, 220, 0.06), 0 18px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .sim-stage canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0;
+    }
+
+    .sim-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: rgba(6, 10, 14, 0.78);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.25s, visibility 0.25s;
+      cursor: pointer;
+    }
+
+    .sim-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sim-overlay-kbd {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.55rem 1.15rem;
+      border: 1px solid rgba(240, 160, 48, 0.55);
+      border-radius: 4px;
+      color: var(--vel);
+      background: rgba(240, 160, 48, 0.1);
+      letter-spacing: 0.08em;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .sim-overlay-hint {
+      color: #b8c4d0;
+      font-size: 0.95rem;
+    }
+
+    .sim-overlay-sub {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .sim-hud {
+      width: min(100%, 860px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .sim-hud { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sim-hud .stat { margin: 0; }
+
+    .sim-footer-row {
+      width: min(100%, 860px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .key.wide {
+      width: auto;
+      min-width: 2.4rem;
+      padding: 0 0.55rem;
+    }
+
+    #board-practice .board-intro {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #board-practice #sim {
+      text-align: center;
+    }
+
+    #board-practice #sim .sec-desc {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #board-practice .sim-tips {
+      width: min(100%, 860px);
+      text-align: left;
+    }
+
+    /* —— Sections —— */
+    section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 3.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .sec-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vel);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .sec-desc {
+      color: var(--muted);
+      max-width: 40rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.98rem;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.15rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      background: #0a0f14;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--bg-1);
+      border-radius: 4px;
+      border-left: 3px solid var(--muted);
+    }
+
+    .stat[data-zone="lock"] { border-left-color: var(--muted); }
+    .stat[data-zone="accel"] { border-left-color: var(--good); }
+    .stat[data-zone="brake"] { border-left-color: var(--bad); }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .zone-badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .zone-lock { background: rgba(138, 154, 171, 0.2); color: var(--muted); }
+    .zone-accel { background: rgba(61, 214, 140, 0.18); color: var(--good); }
+    .zone-brake { background: rgba(255, 107, 107, 0.18); color: var(--bad); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      margin-top: 0.85rem;
+    }
+
+    label.ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-width: 140px;
+      flex: 1;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--vel);
+    }
+
+    .keys {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .key {
+      width: 2.1rem;
+      height: 2.1rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(180, 200, 220, 0.25);
+      border-radius: 4px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--bg-1);
+      transition: all 0.1s;
+    }
+
+    .key.on {
+      border-color: var(--wish);
+      color: var(--wish);
+      background: rgba(126, 184, 255, 0.15);
+      box-shadow: 0 0 12px rgba(126, 184, 255, 0.2);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 0.4rem;
+      vertical-align: -1px;
+    }
+
+    .legend .l-vel::before { background: var(--vel); }
+    .legend .l-face::before { background: var(--face); }
+    .legend .l-wish::before { background: var(--wish); }
+    .legend .l-win::before { background: var(--good); }
+
+    .tip {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 4px;
+      background: rgba(240, 160, 48, 0.08);
+      border: 1px solid rgba(240, 160, 48, 0.22);
+      font-size: 0.88rem;
+      color: #d4c4a0;
+    }
+
+    .tip code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.84em;
+      color: var(--vel);
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .checklist li {
+      padding: 0.7rem 0.9rem;
+      background: var(--bg-1);
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+
+    .checklist li::before {
+      content: "▸ ";
+      color: var(--face);
+      font-weight: 700;
+    }
+
+    .dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+
+    .dash-table th,
+    .dash-table td {
+      text-align: left;
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dash-table th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .dash-table td:last-child {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--vel);
+    }
+
+    footer {
+      padding: 2rem 0 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <div class="brand">Deadlock<br />空中控制实验室</div>
+      <p class="hero-lead">
+        一切判定看<strong>速度矢量</strong>，不看脸朝哪。
+        先走<strong>原理</strong>看清 80°~90° 窗口与冲刺角，再进<strong>实操</strong>点击中央区域开练横移手感。
+      </p>
+      <div class="cta-row">
+        <button class="btn btn-primary" type="button" data-goto="theory">进入原理</button>
+        <button class="btn btn-ghost" type="button" data-goto="practice">进入实操</button>
+      </div>
+      <p class="scroll-hint">原理看懂窗口 · 实操点击开练</p>
+    </header>
+
+    <div class="mode-bar" id="mode-bar">
+      <div class="mode-tabs" role="tablist" aria-label="板块">
+        <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="theory" id="tab-theory">原理</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="practice" id="tab-practice">实操</button>
+      </div>
+      <nav class="mode-sub is-on" id="sub-theory" aria-label="原理章节">
+        <a href="#vector">速度矢量</a>
+        <a href="#window">加速窗口</a>
+        <a href="#turn">转速手感</a>
+        <a href="#dash">冲刺角度</a>
+      </nav>
+      <nav class="mode-sub" id="sub-practice" aria-label="实操章节">
+        <a href="#sim">横移模拟</a>
+        <a href="#drill">练法清单</a>
+      </nav>
+    </div>
+
+    <!-- ========== 原理 ========== -->
+    <div class="board is-on" id="board-theory" data-board="theory">
+      <div class="board-intro">
+        <p class="sec-label">板块 A</p>
+        <h1>原理</h1>
+        <p class="sec-desc" style="margin-bottom:0;">把判定窗口、转速与冲刺角拆开看清。这里只演示概念，不要求操作手速。</p>
+      </div>
+
+    <!-- 1. 速度矢量 -->
+    <section id="vector">
+      <p class="sec-label">01 · 核心前提</p>
+      <h2>速度矢量 ≠ 面朝方向</h2>
+      <p class="sec-desc">默认速度矢量朝上（北）表示前进。拖动箭头：橙线是实际飞行方向，青线是镜头朝向。机制只认速度矢量与方向键合成的「愿望方向」夹角。</p>
+      <div class="panel">
+        <canvas id="cv-vector" width="900" height="420"></canvas>
+        <div class="legend">
+          <span class="l-vel">速度矢量</span>
+          <span class="l-face">面朝 / 镜头</span>
+          <span class="l-wish">方向键愿望方向</span>
+        </div>
+        <div class="controls">
+          <label class="ctrl">方向键
+            <select id="vec-key" style="margin-top:0.3rem;padding:0.35rem;background:var(--bg-1);color:var(--text);border:1px solid var(--line);border-radius:3px;">
+              <option value="0">W（前）</option>
+              <option value="90">D（右）</option>
+              <option value="-90">A（左）</option>
+              <option value="180">S（后）</option>
+              <option value="45">W+D</option>
+              <option value="-45">W+A</option>
+            </select>
+          </label>
+        </div>
+        <p class="tip">辟谣：W 也能横移。机制只认<strong>输入角度</strong>，不认你按的是 A、D 还是 W。</p>
+      </div>
+    </section>
+
+    <!-- 2. 加速窗口 -->
+    <section id="window">
+      <p class="sec-label">02 · 全片最核心</p>
+      <h2>80° ~ 90° 加速窗口</h2>
+      <p class="sec-desc">拖动橙色速度箭头，或拉滑条改夹角。只有愿望方向落在速度矢量侧后那 10° 窄带里，你才会加速。</p>
+      <div class="grid-2">
+        <div class="panel">
+          <canvas id="cv-window" width="640" height="480"></canvas>
+          <div class="legend">
+            <span class="l-vel">速度矢量</span>
+            <span class="l-wish">愿望方向</span>
+            <span class="l-win">加速窗口 80°~90°</span>
+          </div>
+          <div class="controls">
+            <label class="ctrl">夹角 θ = <span id="win-angle-label">85.00</span>°
+              <input type="range" id="win-angle" min="0" max="180" value="85" />
+            </label>
+          </div>
+        </div>
+        <div class="side">
+          <div class="stat" id="win-zone-stat" data-zone="accel">
+            <span class="stat-label">当前区间</span>
+            <span class="stat-value"><span class="zone-badge zone-accel" id="win-zone">加速</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">夹角</span>
+            <span class="stat-value" id="win-deg">85.00°</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">效果</span>
+            <span class="stat-value" id="win-effect">获得空中加速</span>
+          </div>
+          <div class="panel" style="padding:0.9rem;">
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.6rem;">判定一览</p>
+            <ul class="checklist">
+              <li>&lt; 80°：锁死，不加速也不减速</li>
+              <li>80°~90°：加速窗口（目标区）</li>
+              <li>&gt; 90°：减速，惩罚很重</li>
+            </ul>
+          </div>
+          <p class="tip">空中横移本质：鼠标匀速同侧转，让窗口一直<strong>追着</strong>速度矢量跑。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 转速 -->
+    <section id="turn">
+      <p class="sec-label">03 · 转速基准</p>
+      <h2>快转慢 · 慢转快</h2>
+      <p class="sec-desc">拖动速度滑条，看「建议相对转速」。键盘 A/D 自转速度约等于 480~500 u/s 时的最佳横移转速——手感没建立时拿它当参照。</p>
+      <div class="panel">
+        <canvas id="cv-turn" width="900" height="260"></canvas>
+        <div class="controls">
+          <label class="ctrl">当前速度 = <span id="turn-speed-label">500</span> u/s
+            <input type="range" id="turn-speed" min="80" max="900" value="500" />
+          </label>
+        </div>
+        <div class="grid-2" style="margin-top:1rem;">
+          <div class="stat">
+            <span class="stat-label">建议相对转速</span>
+            <span class="stat-value" id="turn-rate">100.00%</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">对照</span>
+            <span class="stat-value" id="turn-hint">≈ 键盘转向基准</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 冲刺角度 -->
+    <section id="dash">
+      <p class="sec-label">04 · 空中冲刺角度学</p>
+      <h2>斜着冲，不要同向莽</h2>
+      <p class="sec-desc">调节当前速度与冲刺档位，看最佳冲刺角。想真正加速，方向要偏离速度矢量 60° 以上；宁窄勿宽——过了 90° 直接吃减速。</p>
+      <div class="grid-2">
+        <div class="panel">
+          <canvas id="cv-dash" width="640" height="480"></canvas>
+          <div class="controls">
+            <label class="ctrl">当前速度 = <span id="dash-speed-label">500</span> u/s
+              <input type="range" id="dash-speed" min="200" max="1000" value="500" />
+            </label>
+            <label class="ctrl">冲刺档位
+              <select id="dash-bucket" style="margin-top:0.3rem;padding:0.35rem;background:var(--bg-1);color:var(--text);border:1px solid var(--line);border-radius:3px;">
+                <option value="732">Bucket 1 · 732 u/s</option>
+                <option value="670">Bucket 2 · 670 u/s</option>
+                <option value="642">Bucket 3 · 642 u/s</option>
+              </select>
+            </label>
+            <label class="ctrl" style="flex:0 0 auto;">
+              <span style="display:flex;align-items:center;gap:0.4rem;margin-top:1.2rem;">
+                <input type="checkbox" id="dash-mastery" />
+                耐力精通 +30%
+              </span>
+            </label>
+          </div>
+        </div>
+        <div class="side">
+          <div class="stat">
+            <span class="stat-label">最佳冲刺角</span>
+            <span class="stat-value" id="dash-best">75.00°</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">同向加速上限</span>
+            <span class="stat-value" id="dash-cap">732.00 u/s</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">同向冲刺判定</span>
+            <span class="stat-value" id="dash-verdict">可斜冲提速</span>
+          </div>
+          <div class="panel" style="padding:0.9rem;">
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.4rem;">法则速查</p>
+            <table class="dash-table">
+              <tr><th>速度相对冲刺</th><th>最佳角</th></tr>
+              <tr><td>≈ 一半</td><td>~60°</td></tr>
+              <tr><td>≈ 冲刺值</td><td>~75°</td></tr>
+              <tr><td>接近 2 倍</td><td>~90°</td></tr>
+            </table>
+          </div>
+          <p class="tip">冲刺末端会扣掉超出 80 u/s 部分最多 20%（不低于 ~480）。当前速 &gt; 冲刺加速值的 80% 时，<strong>同向空中冲刺反而减速</strong>。滑索冲刺免除该惩罚。</p>
+          <p class="tip">滑索落地口诀：按住 W+A/D，镜头朝冲刺方向再转 <strong>10~20°</strong>（合成约 65°）。</p>
+        </div>
+      </div>
+    </section>
+    </div><!-- /board-theory -->
+
+    <!-- ========== 实操 ========== -->
+    <div class="board" id="board-practice" data-board="practice">
+      <div class="board-intro">
+        <p class="sec-label">板块 B</p>
+        <h1>实操</h1>
+        <p class="sec-desc" style="margin-bottom:0;">在中间区域<strong style="color:var(--vel)">点击开始</strong>，鼠标左右移动转向；<strong style="color:var(--vel)">R</strong> 重置。WASD 控制愿望方向。</p>
+      </div>
+
+    <!-- 横移模拟 -->
+    <section id="sim">
+      <p class="sec-label">01 · 手感实验室</p>
+      <h2>空中横移模拟器</h2>
+      <p class="sec-desc">点击中央开练。WASD 相对镜头；判定看愿望方向与<strong>速度矢量</strong>的夹角。只有 80°~90° 加速；&lt;80° 按键完全无效。持续加速靠鼠标追窗口。</p>
+
+      <div class="sim-arena">
+        <div class="sim-stage" id="sim-stage">
+          <canvas id="cv-sim" width="900" height="560"></canvas>
+          <div class="sim-overlay" id="sim-overlay">
+            <div class="sim-overlay-kbd">点击开始</div>
+            <p class="sim-overlay-hint">在此区域点击，鼠标已对准操作区</p>
+            <p class="sim-overlay-sub">R 重置 · WASD 移动 · 鼠标转向</p>
+          </div>
+        </div>
+
+        <div class="sim-hud">
+          <div class="stat" id="sim-zone-stat" data-zone="lock">
+            <span class="stat-label">区间</span>
+            <span class="stat-value"><span class="zone-badge zone-lock" id="sim-zone">锁死</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">速度</span>
+            <span class="stat-value" id="sim-speed">0.00 u/s</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">愿望夹角</span>
+            <span class="stat-value" id="sim-angle">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">空中加速档</span>
+            <span class="stat-value" id="sim-accel">80.00 u/s</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">状态</span>
+            <span class="stat-value" id="sim-run-state">未开始</span>
+          </div>
+        </div>
+
+        <div class="sim-footer-row">
+          <div class="keys" aria-label="按键状态">
+            <div class="key" id="k-a">A</div>
+            <div class="key" id="k-w">W</div>
+            <div class="key" id="k-d">D</div>
+            <div class="key" id="k-s">S</div>
+            <div class="key wide" id="k-r">R</div>
+          </div>
+          <div class="controls" style="margin-top:0;">
+            <button class="btn btn-ghost" type="button" id="sim-reset">重置 (R)</button>
+            <button class="btn btn-ghost" type="button" id="sim-boost">给一点初速</button>
+          </div>
+          <div class="legend" style="margin-top:0;">
+            <span class="l-vel">速度</span>
+            <span class="l-face">镜头</span>
+            <span class="l-wish">愿望方向</span>
+            <span class="l-win">窗口扇区</span>
+          </div>
+        </div>
+
+        <div class="sim-tips">
+          <p class="tip">按文档：&lt;80° <strong>完全锁死</strong>（方向键零影响）；只有 80°~90° 能加速，且最多补约 80/50。速度越快，这点补速对方向的影响越小——所以要转鼠标追窗口。</p>
+          <p class="tip">口诀：<strong>速度慢 → 鼠标转快；速度快 → 鼠标转慢</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 练法 -->
+    <section id="drill">
+      <p class="sec-label">02 · 官方练法</p>
+      <h2>怎么练到 400+</h2>
+      <p class="sec-desc">模拟器练完手感，进练习房把窗口钉实。</p>
+      <div class="panel">
+        <ul class="checklist">
+          <li>练习房 F7 开控制台，<code>cl_showpos 1</code> 显示速度</li>
+          <li><code>sv_gravity 0</code>：跳到天花板高度，零重力练横移；稳定保持 400+ u/s 算出师</li>
+          <li>转速：慢转快、快转慢；以键盘转向 ≈ 500 u/s 为基准</li>
+          <li>换向：低速先换键后甩鼠标；高速可同步甚至先转（Strafing 201 修正）</li>
+          <li>二段跳 / 冲刺后速度矢量会突然偏——鼠标快甩一下追上新窗口</li>
+          <li>滑索：落线 → 朝冲刺方向转 10~20° → 冲刺，宁窄勿宽</li>
+        </ul>
+        <p class="tip" style="margin-top:1rem;">一句话：013 教你「追着 80°~90° 窗口转鼠标」；017 告诉你「窗口背后的数值，以及空中冲刺要斜着 60°~90° 放、800 速以后别同向冲」。</p>
+      </div>
+    </section>
+    </div><!-- /board-practice -->
+
+    <footer>
+      基于 Leif《空中横移》《空中控制》理论整理 · 教学近似模型，非游戏内精确复刻
+    </footer>
+  </div>
+
+  <script>
+    // ——— helpers ———
+    const TAU = Math.PI * 2;
+    const deg = (r) => r * 180 / Math.PI;
+    const rad = (d) => d * Math.PI / 180;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const normAngle = (a) => {
+      while (a > Math.PI) a -= TAU;
+      while (a < -Math.PI) a += TAU;
+      return a;
+    };
+    const angDiff = (a, b) => Math.abs(normAngle(a - b));
+
+    function zoneOf(thetaDeg) {
+      if (thetaDeg < 80) return { id: "lock", label: "锁死", effect: "无加速、无减速", cls: "zone-lock" };
+      if (thetaDeg <= 90) return { id: "accel", label: "加速", effect: "获得空中加速", cls: "zone-accel" };
+      return { id: "brake", label: "减速", effect: "强烈减速惩罚", cls: "zone-brake" };
+    }
+
+    function applyZoneBadge(el, zone) {
+      el.textContent = zone.label;
+      el.className = "zone-badge " + zone.cls;
+    }
+
+    function drawArrow(ctx, x, y, angle, len, color, width = 3, label = "", labelSide = 1) {
+      const ex = x + Math.cos(angle) * len;
+      const ey = y + Math.sin(angle) * len;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+      const ah = 12;
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - Math.cos(angle - 0.4) * ah, ey - Math.sin(angle - 0.4) * ah);
+      ctx.lineTo(ex - Math.cos(angle + 0.4) * ah, ey - Math.sin(angle + 0.4) * ah);
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        // 标签放在箭头中段外侧，避免冲出画布、也比尖端更好认
+        const mid = 0.62;
+        const px = -Math.sin(angle) * labelSide;
+        const py = Math.cos(angle) * labelSide;
+        let lx = x + Math.cos(angle) * len * mid + px * 18;
+        let ly = y + Math.sin(angle) * len * mid + py * 18;
+        ctx.font = "600 13px 'IBM Plex Sans', sans-serif";
+        const tw = ctx.measureText(label).width;
+        const padX = 6;
+        const bw = tw + padX * 2;
+        const bh = 18;
+        const canvas = ctx.canvas;
+        lx = clamp(lx, bw / 2 + 4, canvas.width - bw / 2 - 4);
+        ly = clamp(ly, bh / 2 + 4, canvas.height - bh / 2 - 4);
+        const bx = lx - bw / 2;
+        const by = ly - bh / 2;
+        ctx.fillStyle = "rgba(8, 12, 16, 0.9)";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 3);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeRect(bx, by, bw, bh);
+        }
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, lx, ly + 0.5);
+        ctx.textAlign = "start";
+        ctx.textBaseline = "alphabetic";
+      }
+      return { ex, ey };
+    }
+
+    function drawRing(ctx, cx, cy, r, color, alpha = 0.15) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, TAU);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    function sector(ctx, cx, cy, r, a0, a1, fill) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    function fitCanvas(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(canvas.height * (rect.width / canvas.width)));
+      // keep internal logical size from attributes for math; scale draw via CSS only
+      return { w: canvas.width, h: canvas.height, dpr };
+    }
+
+    // ——— 1. Vector demo ———
+    (function initVector() {
+      const canvas = document.getElementById("cv-vector");
+      const ctx = canvas.getContext("2d");
+      const keySel = document.getElementById("vec-key");
+      const NORTH = -Math.PI / 2; // 画布上方 = 前进
+      let velAng = NORTH;
+      let faceAng = NORTH + rad(40);
+      let drag = null;
+
+      function wishAng() {
+        return faceAng + rad(+keySel.value);
+      }
+
+      function hit(mx, my, ang, len) {
+        const cx = canvas.width / 2, cy = canvas.height / 2 + 10;
+        const tipx = cx + Math.cos(ang) * len;
+        const tipy = cy + Math.sin(ang) * len;
+        return Math.hypot(mx - tipx, my - tipy) < 28;
+      }
+
+      function pointer(e) {
+        const r = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - r.left) * (canvas.width / r.width),
+          y: (e.clientY - r.top) * (canvas.height / r.height),
+        };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        const p = pointer(e);
+        if (hit(p.x, p.y, velAng, 150)) drag = "vel";
+        else if (hit(p.x, p.y, faceAng, 120)) drag = "face";
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        const p = pointer(e);
+        const cx = canvas.width / 2, cy = canvas.height / 2 + 10;
+        const a = Math.atan2(p.y - cy, p.x - cx);
+        if (drag === "vel") velAng = a;
+        else faceAng = a;
+        draw();
+      });
+      canvas.addEventListener("pointerup", () => { drag = null; });
+      keySel.addEventListener("change", draw);
+
+      function draw() {
+        const w = canvas.width, h = canvas.height;
+        const cx = w / 2, cy = h / 2 + 10;
+        ctx.clearRect(0, 0, w, h);
+
+        // grid
+        ctx.strokeStyle = "rgba(180,200,220,0.06)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+        drawRing(ctx, cx, cy, 160, "#8a9aab", 0.25);
+        drawRing(ctx, cx, cy, 100, "#8a9aab", 0.15);
+
+        const wa = wishAng();
+        const theta = deg(angDiff(wa, velAng));
+        const z = zoneOf(theta);
+
+        // faint wish
+        const faceWishSame = angDiff(wa, faceAng) < rad(8);
+        if (faceWishSame) {
+          drawArrow(ctx, cx, cy, faceAng, 120, "#3ecfbf", 3, "面朝 = 愿望方向", 1);
+        } else {
+          drawArrow(ctx, cx, cy, wa, 100, "#7eb8ff", 2.5, "愿望方向", -1);
+          drawArrow(ctx, cx, cy, faceAng, 120, "#3ecfbf", 3, "面朝/镜头", 1);
+        }
+        drawArrow(ctx, cx, cy, velAng, 150, "#f0a030", 3.5, "速度矢量", -1);
+
+        // player
+        ctx.beginPath();
+        ctx.arc(cx, cy, 14, 0, TAU);
+        ctx.fillStyle = "#1c2430";
+        ctx.fill();
+        ctx.strokeStyle = "#e8eef4";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#e8eef4";
+        ctx.font = "600 14px 'IBM Plex Sans', sans-serif";
+        ctx.fillText("拖动箭头尖端", 24, 32);
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "500 13px 'IBM Plex Mono', monospace";
+        ctx.fillText(`愿望夹角 θ = ${theta.toFixed(2)}°  ·  ${z.label}`, 24, 54);
+      }
+      draw();
+    })();
+
+    // ——— 2. Window ———
+    (function initWindow() {
+      const canvas = document.getElementById("cv-window");
+      const ctx = canvas.getContext("2d");
+      const slider = document.getElementById("win-angle");
+      const label = document.getElementById("win-angle-label");
+      let theta = 85;
+      let drag = false;
+
+      function setTheta(t) {
+        theta = clamp(t, 0, 180);
+        slider.value = String(Math.round(theta));
+        label.textContent = theta.toFixed(2);
+        updateUI();
+        draw();
+      }
+
+      function updateUI() {
+        const z = zoneOf(theta);
+        applyZoneBadge(document.getElementById("win-zone"), z);
+        document.getElementById("win-zone-stat").dataset.zone = z.id;
+        document.getElementById("win-deg").textContent = theta.toFixed(2) + "°";
+        document.getElementById("win-effect").textContent = z.effect;
+      }
+
+      slider.addEventListener("input", () => setTheta(+slider.value));
+
+      function pointer(e) {
+        const r = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - r.left) * (canvas.width / r.width),
+          y: (e.clientY - r.top) * (canvas.height / r.height),
+        };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        drag = true;
+        canvas.setPointerCapture(e.pointerId);
+        move(e);
+      });
+      canvas.addEventListener("pointermove", (e) => { if (drag) move(e); });
+      canvas.addEventListener("pointerup", () => { drag = false; });
+
+      const VEL = -Math.PI / 2; // 北方 = 前进
+
+      function move(e) {
+        const p = pointer(e);
+        const cx = canvas.width / 2, cy = canvas.height / 2;
+        const wish = Math.atan2(p.y - cy, p.x - cx);
+        const rel = normAngle(wish - VEL);
+        setTheta(Math.abs(rel) * 180 / Math.PI);
+        canvas._wishSign = Math.sign(rel) || 1;
+      }
+
+      function draw() {
+        const w = canvas.width, h = canvas.height;
+        const cx = w / 2, cy = h / 2;
+        const R = 170;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(180,200,220,0.06)";
+        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+        const sign = canvas._wishSign || 1;
+        const base = VEL;
+        for (const s of [-1, 1]) {
+          sector(ctx, cx, cy, R, base + rad(s * 0), base + rad(s * 80), "rgba(138,154,171,0.12)");
+          sector(ctx, cx, cy, R, base + rad(s * 80), base + rad(s * 90), "rgba(61,214,140,0.28)");
+          sector(ctx, cx, cy, R, base + rad(s * 90), base + rad(s * 180), "rgba(255,107,107,0.12)");
+        }
+
+        drawRing(ctx, cx, cy, R, "#8a9aab", 0.35);
+
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "500 11px 'IBM Plex Mono', monospace";
+        ctx.fillText("锁死 <80°", cx + 28, cy - 70);
+        ctx.fillStyle = "#3dd68c";
+        ctx.fillText("窗口", cx + R - 36, cy - 8);
+        ctx.fillStyle = "#ff6b6b";
+        ctx.fillText(">90° 减速", cx + 36, cy + 70);
+        ctx.fillStyle = "#f0a030";
+        ctx.fillText("北 · 前进", cx - 28, cy - R - 10);
+
+        const wishA = VEL + rad(sign * theta);
+        drawArrow(ctx, cx, cy, VEL, R * 0.92, "#f0a030", 3.5, "速度矢量", 1);
+        drawArrow(ctx, cx, cy, wishA, R * 0.78, "#7eb8ff", 3, "愿望方向", -1);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 12, 0, TAU);
+        ctx.fillStyle = "#1c2430";
+        ctx.fill();
+        ctx.strokeStyle = "#e8eef4";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 48, VEL, wishA, sign < 0);
+        ctx.strokeStyle = "#e8eef4";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#e8eef4";
+        ctx.font = "600 13px 'IBM Plex Mono', monospace";
+        const labelA = VEL + rad(sign * theta * 0.5);
+        ctx.fillText(theta.toFixed(2) + "°", cx + Math.cos(labelA) * 62 - 12, cy + Math.sin(labelA) * 62);
+      }
+
+      canvas._wishSign = 1;
+      updateUI();
+      draw();
+    })();
+
+    // ——— 3. Strafe sim ———
+    (function initSim() {
+      const canvas = document.getElementById("cv-sim");
+      const ctx = canvas.getContext("2d");
+      const overlay = document.getElementById("sim-overlay");
+      const runStateEl = document.getElementById("sim-run-state");
+      const keys = { a: false, d: false, w: false, s: false };
+      let yaw = -Math.PI / 2; // facing up initially
+      let vx = 0, vy = -400; // 默认中高速：空中控制对方向影响更小
+      let px = canvas.width / 2, py = canvas.height / 2;
+      let lastX = null;
+      let lastZone = "lock";
+      let lastTheta = null;
+      let running = false;
+      let everStarted = false;
+
+      const AIR_ACCEL_LOW = 80;
+      const AIR_ACCEL_HIGH = 50;
+      const SPEED_THRESH = 700;
+      // 鼠标转速：刻意偏低，方便钉在 10° 窗口里，避免甩视角像瞬转
+      const MOUSE_YAW_SENS = 0.0032;
+      // 空中控制补速速率（相对 wishSpeed）：越低，速度矢量偏转越柔
+      const AIR_ACCEL_RATE = 1.1;
+      // 速度方向每秒最多偏转多少度（防止键+鼠叠加拧过头）
+      const MAX_VEL_TURN_DEG = 22;
+
+      function airAccelCap(speed) {
+        return speed > SPEED_THRESH ? AIR_ACCEL_HIGH : AIR_ACCEL_LOW;
+      }
+
+      function setRunning(on) {
+        running = on;
+        everStarted = everStarted || on;
+        lastX = null; // 避免开局时突然甩视角
+        overlay.classList.toggle("is-hidden", running);
+        const kbd = overlay.querySelector(".sim-overlay-kbd");
+        const hint = overlay.querySelector(".sim-overlay-hint");
+        if (!running) {
+          kbd.textContent = everStarted ? "点击继续" : "点击开始";
+          hint.textContent = everStarted ? "点击中央区域继续" : "在此区域点击，鼠标已对准操作区";
+        }
+        runStateEl.textContent = running ? "进行中" : (everStarted ? "已暂停" : "未开始");
+      }
+
+      function reset() {
+        yaw = -Math.PI / 2;
+        vx = 0; vy = -400;
+        px = canvas.width / 2;
+        py = canvas.height / 2;
+        keys.a = keys.d = keys.w = keys.s = false;
+        syncKeys();
+        everStarted = false;
+        setRunning(false);
+        overlay.querySelector(".sim-overlay-kbd").textContent = "点击开始";
+        overlay.querySelector(".sim-overlay-hint").textContent = "在此区域点击，鼠标已对准操作区";
+        runStateEl.textContent = "未开始";
+        flashKey("k-r");
+      }
+
+      function flashKey(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("on");
+        setTimeout(() => el.classList.remove("on"), 180);
+      }
+
+      document.getElementById("sim-reset").addEventListener("click", reset);
+      document.getElementById("sim-boost").addEventListener("click", () => {
+        if (!running) return;
+        const sp = Math.hypot(vx, vy) || 1;
+        const scale = 450 / sp;
+        vx *= scale; vy *= scale;
+      });
+
+      window.addEventListener("keydown", (e) => {
+        const practiceOn = document.getElementById("board-practice").classList.contains("is-on");
+        if (!practiceOn) return;
+
+        if (e.key === "r" || e.key === "R") {
+          e.preventDefault();
+          reset();
+          return;
+        }
+
+        if (!running) return;
+        const k = e.key.toLowerCase();
+        if (k === "a" || k === "d" || k === "w" || k === "s") {
+          keys[k] = true;
+          e.preventDefault();
+          syncKeys();
+        }
+      });
+      window.addEventListener("keyup", (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "a" || k === "d" || k === "w" || k === "s") {
+          keys[k] = false;
+          syncKeys();
+        }
+      });
+
+      function syncKeys() {
+        document.getElementById("k-a").classList.toggle("on", keys.a);
+        document.getElementById("k-d").classList.toggle("on", keys.d);
+        document.getElementById("k-w").classList.toggle("on", keys.w);
+        document.getElementById("k-s").classList.toggle("on", keys.s);
+      }
+
+      // 供板块切换时自动暂停
+      window.__pauseSim = () => { if (running) setRunning(false); };
+
+      // 开始后直接监听鼠标移动转向；优先在操作区内跟手
+      const stage = document.getElementById("sim-stage");
+      window.addEventListener("mousemove", (e) => {
+        if (!running) {
+          lastX = null;
+          return;
+        }
+        if (lastX == null) {
+          lastX = e.clientX;
+          return;
+        }
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        yaw += dx * MOUSE_YAW_SENS;
+      });
+
+      function startFromClick(e) {
+        e.preventDefault();
+        lastX = e.clientX;
+        setRunning(true);
+      }
+      overlay.addEventListener("pointerdown", startFromClick);
+      stage.addEventListener("pointerdown", (e) => {
+        if (!running && e.target !== overlay && !overlay.contains(e.target)) {
+          // 运行中点画布不暂停；未开始时点边框也可开
+          startFromClick(e);
+        }
+      });
+
+      // WASD → 愿望方向（相对镜头）；判定只看愿望 vs 速度矢量
+      function viewBasis() {
+        const forward = { x: Math.cos(yaw), y: Math.sin(yaw) };
+        const right = { x: Math.cos(yaw + Math.PI / 2), y: Math.sin(yaw + Math.PI / 2) };
+        return { forward, right };
+      }
+
+      function wishDir() {
+        const { forward, right } = viewBasis();
+        let fx = 0, fy = 0;
+        if (keys.w) { fx += forward.x; fy += forward.y; }
+        if (keys.s) { fx -= forward.x; fy -= forward.y; }
+        if (keys.d) { fx += right.x; fy += right.y; }
+        if (keys.a) { fx -= right.x; fy -= right.y; }
+        const len = Math.hypot(fx, fy);
+        if (len < 1e-6) return null;
+        return { x: fx / len, y: fy / len, ang: Math.atan2(fy, fx) };
+      }
+
+      /**
+       * 严格按文档：
+       * - 空中控制约 80（>700 为 50），沿愿望方向最多补这么多
+       * - 速度越快，同样 +80 对速度方向的偏转越小（atan(80/speed)）
+       * - <80° 完全锁死：零影响；80°~90° 加速；>90° 减速
+       * 没有「强行转向」——那是错的。
+       */
+      function airAccelerate(wishX, wishY, wishSpeed, dt) {
+        const currentSpeed = vx * wishX + vy * wishY;
+        const addSpeed = wishSpeed - currentSpeed;
+        if (addSpeed <= 0) return 0;
+
+        // 缓慢补齐额度，避免一瞬间把速度矢量拧一大截
+        const accelSpeed = Math.min(addSpeed, wishSpeed * AIR_ACCEL_RATE * dt);
+        const oldAng = Math.atan2(vy, vx);
+        const oldSp = Math.hypot(vx, vy);
+
+        vx += wishX * accelSpeed;
+        vy += wishY * accelSpeed;
+
+        // 限制速度方向偏转幅度（游戏里键+鼠几乎拧不出 180°）
+        if (oldSp > 1e-3) {
+          const newSp = Math.hypot(vx, vy);
+          const newAng = Math.atan2(vy, vx);
+          const dAng = normAngle(newAng - oldAng);
+          const maxStep = rad(MAX_VEL_TURN_DEG) * dt;
+          if (Math.abs(dAng) > maxStep) {
+            const limited = oldAng + Math.sign(dAng) * maxStep;
+            vx = Math.cos(limited) * newSp;
+            vy = Math.sin(limited) * newSp;
+          }
+        }
+        return accelSpeed;
+      }
+
+      function step(dt) {
+        if (!running) return;
+        const wish = wishDir();
+        const speed0 = Math.hypot(vx, vy);
+        const velAng = speed0 > 1e-3 ? Math.atan2(vy, vx) : yaw;
+        lastTheta = null;
+        lastZone = "lock";
+
+        if (wish) {
+          const theta = speed0 > 1e-3 ? deg(angDiff(wish.ang, velAng)) : 0;
+          lastTheta = theta;
+          const control = airAccelCap(speed0);
+
+          if (theta < 80) {
+            // 文档：完全无效
+            lastZone = "lock";
+          } else if (theta <= 90) {
+            airAccelerate(wish.x, wish.y, control, dt);
+            lastZone = "accel";
+          } else {
+            // >90° 减速：保留惩罚，但不要一帧抽干导致「掉头感」
+            airAccelerate(wish.x, wish.y, control, dt);
+            const brake = Math.min(0.85, (theta - 90) / 45) * 1.15 * dt;
+            vx *= Math.max(0, 1 - brake);
+            vy *= Math.max(0, 1 - brake);
+            lastZone = "brake";
+          }
+        }
+
+        // 屏幕位移缩放偏低，轨迹曲率看起来更接近游戏
+        px += vx * dt * 0.28;
+        py += vy * dt * 0.28;
+
+        if (px < 40) px = canvas.width - 40;
+        if (px > canvas.width - 40) px = 40;
+        if (py < 40) py = canvas.height - 40;
+        if (py > canvas.height - 40) py = 40;
+      }
+
+      function draw() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(180,200,220,0.05)";
+        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+        const speed = Math.hypot(vx, vy);
+        const velAng = speed > 5 ? Math.atan2(vy, vx) : yaw;
+
+        // window sectors relative to velocity at player
+        const R = 90;
+        for (const s of [-1, 1]) {
+          sector(ctx, px, py, R, velAng + rad(s * 80), velAng + rad(s * 90), "rgba(61,214,140,0.22)");
+        }
+
+        drawArrow(ctx, px, py, velAng, Math.min(130, 40 + speed * 0.12), "#f0a030", 3, "速度矢量", 1);
+        drawArrow(ctx, px, py, yaw, 78, "#3ecfbf", 2.5, "镜头前(W)", -1);
+
+        // 视角右轴（D）：强调方向键相对镜头，不是相对速度/地图
+        const { right } = viewBasis();
+        ctx.globalAlpha = 0.7;
+        drawArrow(ctx, px, py, Math.atan2(right.y, right.x), 56, "#9ec5ff", 1.6, "镜头右(D)", 1);
+        ctx.globalAlpha = 1;
+
+        const wish = wishDir();
+        if (wish) {
+          const parts = [];
+          if (keys.w) parts.push("W");
+          if (keys.a) parts.push("A");
+          if (keys.s) parts.push("S");
+          if (keys.d) parts.push("D");
+          const wishLabel = parts.length ? `愿望 ${parts.join("+")}` : "愿望";
+          drawArrow(ctx, px, py, wish.ang, 96, "#7eb8ff", 2.8, wishLabel, -1);
+        }
+
+        // body
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(yaw);
+        ctx.beginPath();
+        ctx.moveTo(16, 0);
+        ctx.lineTo(-10, 10);
+        ctx.lineTo(-6, 0);
+        ctx.lineTo(-10, -10);
+        ctx.closePath();
+        ctx.fillStyle = "#e8eef4";
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "500 12px 'IBM Plex Mono', monospace";
+        ctx.fillText(running ? "WASD=相对镜头 · 鼠标转向 · R重置" : "点击开始", 16, 24);
+
+        // HUD update
+        if (lastTheta == null) {
+          applyZoneBadge(document.getElementById("sim-zone"), { label: "无输入", cls: "zone-lock" });
+          document.getElementById("sim-zone-stat").dataset.zone = "lock";
+          document.getElementById("sim-angle").textContent = "—";
+        } else {
+          const zMap = {
+            lock: { label: "锁死", cls: "zone-lock" },
+            accel: { label: "加速", cls: "zone-accel" },
+            brake: { label: "减速", cls: "zone-brake" },
+          };
+          const z = zMap[lastZone] || zMap.lock;
+          applyZoneBadge(document.getElementById("sim-zone"), z);
+          document.getElementById("sim-zone-stat").dataset.zone = lastZone;
+          document.getElementById("sim-angle").textContent = lastTheta.toFixed(2) + "°";
+        }
+        document.getElementById("sim-speed").textContent = speed.toFixed(2) + " u/s";
+        document.getElementById("sim-accel").textContent = airAccelCap(speed).toFixed(2) + " u/s";
+      }
+
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        step(dt);
+        draw();
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    // ——— 4. Turn rate ———
+    (function initTurn() {
+      const canvas = document.getElementById("cv-turn");
+      const ctx = canvas.getContext("2d");
+      const slider = document.getElementById("turn-speed");
+
+      function rateFor(speed) {
+        // Relative mouse turn rate vs 500 u/s baseline.
+        // Faster speed → slower turn. Empirically shaped for teaching.
+        const base = 500;
+        if (speed <= 80) return 1.8;
+        return clamp(base / Math.max(speed, 120), 0.35, 1.85);
+      }
+
+      function update() {
+        const speed = +slider.value;
+        document.getElementById("turn-speed-label").textContent = speed;
+        const r = rateFor(speed);
+        document.getElementById("turn-rate").textContent = (r * 100).toFixed(2) + "%";
+        let hint = "比键盘转向更快";
+        if (speed >= 480 && speed <= 520) hint = "≈ 键盘转向基准";
+        else if (speed > 700) hint = "转得很慢，窗口几乎贴着速度";
+        else if (speed > 520) hint = "比键盘转向更慢";
+        document.getElementById("turn-hint").textContent = hint;
+        draw(speed, r);
+      }
+
+      function draw(speed, r) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const pad = 50;
+        const chartW = w - pad * 2;
+        const chartH = h - 70;
+        const y0 = 30;
+
+        ctx.strokeStyle = "rgba(180,200,220,0.15)";
+        ctx.strokeRect(pad, y0, chartW, chartH);
+
+        // curve
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const sp = 80 + (900 - 80) * (i / 100);
+          const rr = rateFor(sp);
+          const x = pad + (i / 100) * chartW;
+          const y = y0 + chartH - ((rr - 0.3) / 1.6) * chartH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "#3ecfbf";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // baseline 500
+        const bx = pad + ((500 - 80) / (900 - 80)) * chartW;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(240,160,48,0.5)";
+        ctx.beginPath();
+        ctx.moveTo(bx, y0);
+        ctx.lineTo(bx, y0 + chartH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // marker
+        const mx = pad + ((speed - 80) / (900 - 80)) * chartW;
+        const my = y0 + chartH - ((r - 0.3) / 1.6) * chartH;
+        ctx.beginPath();
+        ctx.arc(mx, my, 7, 0, TAU);
+        ctx.fillStyle = "#f0a030";
+        ctx.fill();
+
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "500 11px 'IBM Plex Mono', monospace";
+        ctx.fillText("80", pad, y0 + chartH + 18);
+        ctx.fillText("500 基准", bx - 28, y0 + chartH + 18);
+        ctx.fillText("900", pad + chartW - 20, y0 + chartH + 18);
+        ctx.fillText("相对转速", pad, 18);
+      }
+
+      slider.addEventListener("input", update);
+      update();
+    })();
+
+    // ——— 5. Dash ———
+    (function initDash() {
+      const canvas = document.getElementById("cv-dash");
+      const ctx = canvas.getContext("2d");
+      const speedEl = document.getElementById("dash-speed");
+      const bucketEl = document.getElementById("dash-bucket");
+      const masteryEl = document.getElementById("dash-mastery");
+
+      function bestAngle(speed, dashCap) {
+        // Interpolate teaching curve: half → 60°, equal → 75°, 2x → 90°
+        const ratio = speed / dashCap;
+        if (ratio <= 0.5) return 60;
+        if (ratio >= 2) return 90;
+        if (ratio <= 1) {
+          // 0.5..1 → 60..75
+          return 60 + (ratio - 0.5) / 0.5 * 15;
+        }
+        // 1..2 → 75..90
+        return 75 + (ratio - 1) * 15;
+      }
+
+      function update() {
+        const speed = +speedEl.value;
+        document.getElementById("dash-speed-label").textContent = speed;
+        let cap = +bucketEl.value;
+        if (masteryEl.checked) cap = Math.round(cap * 1.3);
+        const best = bestAngle(speed, cap);
+        document.getElementById("dash-best").textContent = best.toFixed(2) + "°";
+        document.getElementById("dash-cap").textContent = Number(cap).toFixed(2) + " u/s";
+
+        let verdict = "可斜冲提速";
+        if (speed > cap * 0.8) {
+          verdict = "同向冲刺会减速";
+        }
+        if (speed >= 800 && cap <= 732 * 1.01) {
+          verdict = "800+ 带阻力冲刺难提速";
+        }
+        document.getElementById("dash-verdict").textContent = verdict;
+        draw(speed, cap, best);
+      }
+
+      function draw(speed, cap, best) {
+        const w = canvas.width, h = canvas.height;
+        const cx = w / 2, cy = h / 2 + 10;
+        const R = 160;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(180,200,220,0.06)";
+        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+        const VEL = -Math.PI / 2; // 北方 = 前进
+        for (const s of [-1, 1]) {
+          sector(ctx, cx, cy, R, VEL + rad(s * 60), VEL + rad(s * 90), "rgba(61,214,140,0.16)");
+          sector(ctx, cx, cy, R, VEL + rad(s * 90), VEL + rad(s * 150), "rgba(255,107,107,0.1)");
+        }
+        drawRing(ctx, cx, cy, R, "#8a9aab", 0.3);
+
+        drawArrow(ctx, cx, cy, VEL, R * 0.9, "#f0a030", 3.5, "速度矢量", 1);
+        const ba = VEL + rad(best); // 默认示意右侧斜冲
+        drawArrow(ctx, cx, cy, ba, R * 0.82, "#3dd68c", 3, `最佳冲刺 ${best.toFixed(2)}°`, -1);
+
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "500 11px 'IBM Plex Mono', monospace";
+        ctx.fillText("60°", cx + 55, cy - 40);
+        ctx.fillText("90°", cx + R - 28, cy + 4);
+        ctx.fillStyle = "#f0a030";
+        ctx.fillText("北 · 前进", cx - 28, cy - R - 10);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 12, 0, TAU);
+        ctx.fillStyle = "#1c2430";
+        ctx.fill();
+        ctx.strokeStyle = "#e8eef4";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // 同向冲刺 = 正北
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = "rgba(255,107,107,0.45)";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(VEL) * R, cy + Math.sin(VEL) * R);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#ff6b6b";
+        ctx.fillText("同向 0°", cx + 8, cy - R + 18);
+      }
+
+      speedEl.addEventListener("input", update);
+      bucketEl.addEventListener("change", update);
+      masteryEl.addEventListener("change", update);
+      update();
+    })();
+
+    // ——— mode boards ———
+    (function initMode() {
+      const tabs = [...document.querySelectorAll(".mode-tab")];
+      const boards = {
+        theory: document.getElementById("board-theory"),
+        practice: document.getElementById("board-practice"),
+      };
+      const subs = {
+        theory: document.getElementById("sub-theory"),
+        practice: document.getElementById("sub-practice"),
+      };
+
+      function setMode(mode, scrollTop = true) {
+        tabs.forEach((t) => {
+          const on = t.dataset.mode === mode;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        Object.keys(boards).forEach((k) => {
+          boards[k].classList.toggle("is-on", k === mode);
+          subs[k].classList.toggle("is-on", k === mode);
+        });
+        if (mode !== "practice" && window.__pauseSim) window.__pauseSim();
+        if (scrollTop) {
+          const target = mode === "practice"
+            ? document.getElementById("sim-stage")
+            : document.getElementById("mode-bar");
+          target?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        history.replaceState(null, "", mode === "practice" ? "#practice" : "#theory");
+      }
+
+      tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
+      document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => setMode(btn.dataset.goto));
+      });
+
+      // hash boot
+      const hash = (location.hash || "").replace("#", "");
+      if (hash === "practice" || hash === "sim" || hash === "drill") setMode("practice", false);
+      else if (hash === "theory" || hash === "vector" || hash === "window" || hash === "turn" || hash === "dash") setMode("theory", false);
+
+      // subnav active
+      const allSub = [...document.querySelectorAll(".mode-sub a")];
+      const sections = allSub.map((a) => document.querySelector(a.getAttribute("href")));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          const id = "#" + en.target.id;
+          allSub.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === id));
+        });
+      }, { rootMargin: "-40% 0px -50% 0px" });
+      sections.forEach((s) => s && io.observe(s));
+
+      window.__setMode = setMode;
+    })();
+  </script>
+</body>
+</html>
