@@ -131,6 +131,19 @@
 
     .btn-ghost:hover { border-color: var(--face); color: var(--face); }
 
+    .demo-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .demo-modes .btn.active {
+      background: var(--vel);
+      color: #1a1208;
+      border-color: var(--vel);
+    }
+
     .scroll-hint {
       margin-top: 3rem;
       font-family: "IBM Plex Mono", monospace;
@@ -299,6 +312,33 @@
       font-family: "IBM Plex Mono", monospace;
     }
 
+    .sim-speed-set {
+      width: min(100%, 860px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem 1rem;
+    }
+
+    .sim-speed-set label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .sim-speed-set input {
+      width: 5.4rem;
+      padding: 0.28rem 0.4rem;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--bg-1);
+      color: var(--text);
+      font-family: "IBM Plex Mono", monospace;
+    }
+
     .sim-hud {
       width: min(100%, 860px);
       display: grid;
@@ -347,6 +387,12 @@
       text-align: left;
     }
 
+    #board-practice .practice-note {
+      width: min(100%, 40rem);
+      margin: 1rem auto 0;
+      text-align: left;
+    }
+
     /* —— Sections —— */
     section {
       margin-bottom: 4.5rem;
@@ -376,6 +422,58 @@
       max-width: 40rem;
       margin-bottom: 1.4rem;
       font-size: 0.98rem;
+    }
+
+    .theory-notes {
+      max-width: 52rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .wish-figure {
+      margin-top: 0.8rem;
+    }
+
+    .wish-figure canvas {
+      cursor: default;
+    }
+
+    .wish-figure .keys {
+      margin-top: 0.7rem;
+    }
+
+    .wish-figure .tip {
+      margin-top: 0.7rem;
+    }
+
+    .theory-notes h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .theory-notes p,
+    .theory-notes li {
+      color: #c5d0da;
+      font-size: 0.96rem;
+    }
+
+    .theory-notes p + p,
+    .theory-notes ul,
+    .theory-notes ul + p {
+      margin-top: 0.45rem;
+    }
+
+    .theory-notes ul {
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.28rem;
+    }
+
+    .theory-notes .formula {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--text);
+      font-size: 0.92rem;
     }
 
     .panel {
@@ -481,6 +579,8 @@
       gap: 0.35rem;
       flex-wrap: wrap;
     }
+
+    button.key { cursor: pointer; }
 
     .key {
       width: 2.1rem;
@@ -590,6 +690,192 @@
       color: var(--vel);
     }
 
+    .gain-board {
+      margin-top: 0.9rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg-1);
+    }
+
+    .gain-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .gain-head strong {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 1.15rem;
+      color: var(--good);
+    }
+
+    .gain-track {
+      position: relative;
+      height: 16px;
+      border-radius: 3px;
+      background: rgba(138, 154, 171, 0.18);
+      overflow: hidden;
+    }
+
+    .gain-fill {
+      height: 100%;
+      width: 0%;
+      background: #3dd68c;
+    }
+
+    #cv-aim {
+      cursor: crosshair;
+      outline: none;
+    }
+
+    #cv-aim:focus {
+      box-shadow: 0 0 0 1px rgba(126, 184, 255, 0.7);
+    }
+
+    .aim-speed-ctrl input {
+      width: 5.2rem;
+      margin-left: 0.35rem;
+      padding: 0.28rem 0.4rem;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--bg-1);
+      color: var(--text);
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .aim-convert {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .legend .l-best::before { background: #f0d27a; }
+    .legend .l-mouse::before { background: #ff5c5c; }
+
+    .play-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    .play-row input[type="range"] {
+      flex: 1 1 180px;
+      min-width: 140px;
+    }
+
+    .play-time {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-width: 7.6rem;
+    }
+
+    .play-loop {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .play-rate {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .play-rate select {
+      padding: 0.35rem 0.45rem;
+      background: var(--bg-1);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      font-family: inherit;
+    }
+
+    .perfect-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .perfect-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .gain-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .gain-meta b {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .frame-log-wrap {
+      margin-top: 0.85rem;
+      overflow-x: auto;
+    }
+
+    .frame-log {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .frame-log th,
+    .frame-log td {
+      text-align: right;
+      padding: 0.38rem 0.45rem;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .frame-log th:first-child,
+    .frame-log td:first-child,
+    .frame-log th:nth-child(2),
+    .frame-log td:nth-child(2) {
+      text-align: left;
+    }
+
+    .frame-log th {
+      color: var(--muted);
+      font-weight: 500;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+
+    .frame-log tr.is-now td {
+      color: var(--vel);
+      background: rgba(240, 160, 48, 0.08);
+    }
+
+    .frame-log td.room-down {
+      color: var(--good);
+    }
+
     footer {
       padding: 2rem 0 1rem;
       border-top: 1px solid var(--line);
@@ -614,24 +900,30 @@
     <header class="hero" id="top">
       <div class="brand">Deadlock<br />空中控制实验室</div>
       <p class="hero-lead">
-        一切判定看<strong>速度矢量</strong>，不看脸朝哪。
-        先走<strong>原理</strong>看清 80°~90° 窗口与冲刺角，再进<strong>实操</strong>点击中央区域开练横移手感。
+        一切判定看<strong>速度在输入方向上的投影</strong>，不看脸朝哪。
+        先看<strong>原理</strong>，再到<strong>演示</strong>里用方向输入表盘看下一帧，最后进<strong>实操</strong>点击中央区域开练横移手感。
       </p>
       <div class="cta-row">
         <button class="btn btn-primary" type="button" data-goto="theory">进入原理</button>
+        <button class="btn btn-ghost" type="button" data-goto="demo">进入演示</button>
         <button class="btn btn-ghost" type="button" data-goto="practice">进入实操</button>
       </div>
-      <p class="scroll-hint">原理看懂窗口 · 实操点击开练</p>
+      <p class="scroll-hint">原理看懂规则 · 演示看下一帧 · 实操点击开练</p>
     </header>
 
     <div class="mode-bar" id="mode-bar">
       <div class="mode-tabs" role="tablist" aria-label="板块">
         <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="theory" id="tab-theory">原理</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="demo" id="tab-demo">演示</button>
         <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="practice" id="tab-practice">实操</button>
       </div>
       <nav class="mode-sub is-on" id="sub-theory" aria-label="原理章节">
-        <a href="#vector">速度矢量</a>
-        <a href="#window">加速窗口</a>
+        <a href="#notes">原理说明</a>
+      </nav>
+      <nav class="mode-sub" id="sub-demo" aria-label="演示章节">
+        <a href="#aim">方向输入</a>
+        <a href="#perfect">完美角度</a>
+        <a href="#turns">三次转向</a>
         <a href="#turn">转速手感</a>
         <a href="#dash">冲刺角度</a>
       </nav>
@@ -646,91 +938,295 @@
       <div class="board-intro">
         <p class="sec-label">板块 A</p>
         <h1>原理</h1>
-        <p class="sec-desc" style="margin-bottom:0;">把判定窗口、转速与冲刺角拆开看清。这里只演示概念，不要求操作手速。</p>
+        <p class="sec-desc" style="margin-bottom:0;">先把速度、方向输入和下一帧判定看清楚。方向输入表盘、转速和冲刺角在演示页。</p>
       </div>
 
-    <!-- 1. 速度矢量 -->
-    <section id="vector">
-      <p class="sec-label">01 · 核心前提</p>
-      <h2>速度矢量 ≠ 面朝方向</h2>
-      <p class="sec-desc">默认速度矢量朝上（北）表示前进。拖动箭头：橙线是实际飞行方向，青线是镜头朝向。机制只认速度矢量与方向键合成的「愿望方向」夹角。</p>
-      <div class="panel">
-        <canvas id="cv-vector" width="900" height="420"></canvas>
-        <div class="legend">
-          <span class="l-vel">速度矢量</span>
-          <span class="l-face">面朝 / 镜头</span>
-          <span class="l-wish">方向键愿望方向</span>
+    <section id="notes">
+      <p class="sec-label">01 · 原理说明</p>
+      <h2>速度、方向输入和下一帧</h2>
+      <p class="sec-desc">下面把速度方向、投影、加速窗口、换向和冲刺收成一份说明。表盘里的数字按同一套规则计算。</p>
+      <div class="panel theory-notes">
+        <div>
+          <h3>速度方向和方向输入</h3>
+          <p>速度矢量是角色实际飞出去的方向，镜头朝向是另一回事。方向键相对镜头：看着 12 点时，W 朝 12 点，D 朝 3 点，A 朝 9 点，S 朝 6 点。视角转到 11 点，整组方向一起转，W 到 11 点，D 到 2 点，A 到 8 点，S 到 5 点。</p>
+          <p>方向键加上视角，合出来的就是方向输入。机制只认方向输入和速度矢量的夹角。按 W、A 还是 D，只要合成的角度相同，结果就相同。</p>
+          <div class="wish-figure">
+            <canvas id="cv-wish" width="760" height="390" aria-label="速度、镜头和方向键的图示"></canvas>
+            <div class="keys" id="wish-keys" aria-label="选择方向键">
+              <button class="key" type="button" data-key="w">W</button>
+              <button class="key" type="button" data-key="a">A</button>
+              <button class="key" type="button" data-key="s">S</button>
+              <button class="key on" type="button" data-key="d">D</button>
+            </div>
+            <div class="legend">
+              <span class="l-vel">速度矢量</span>
+              <span class="l-face">镜头朝向</span>
+              <span class="l-wish">方向输入</span>
+            </div>
+            <p class="tip" id="wish-caption">速度朝 12 点。镜头朝 12 点时按 D，方向输入在 3 点。镜头转到 11 点后，D 跟着转到 2 点。</p>
+          </div>
         </div>
-        <div class="controls">
-          <label class="ctrl">方向键
-            <select id="vec-key" style="margin-top:0.3rem;padding:0.35rem;background:var(--bg-1);color:var(--text);border:1px solid var(--line);border-radius:3px;">
-              <option value="0">W（前）</option>
-              <option value="90">D（右）</option>
-              <option value="-90">A（左）</option>
-              <option value="180">S（后）</option>
-              <option value="45">W+D</option>
-              <option value="-45">W+A</option>
-            </select>
-          </label>
+        <div>
+          <h3>投影决定下一帧</h3>
+          <p>空中加速看当前速度在方向输入上的投影。</p>
+          <p class="formula">投影 = 速度 × cos(夹角)</p>
+          <ul>
+            <li>投影小于空中控制上限：沿方向输入补速。教学模型里每帧最多补 0.50 m/s，实际补上的是上限减投影，最多 0.50 m/s。</li>
+            <li>投影已经顶满：这次输入不再加速，这就是锁死。</li>
+            <li>夹角大于 90°：投影为负，会减速。</li>
+          </ul>
+          <p>上限默认约 2.00 m/s。当前速度超过约 17.50 m/s 后，上限降为约 1.25 m/s。沿一个方向，空中控制最多把该方向的速度分量推到这个上限。前进方向吃满后，侧向往往还空着，改向侧面输入就能再加速，总速度变成两段分量的斜边。左右交替横移因此比直飞更快、更远。</p>
         </div>
-        <p class="tip">辟谣：W 也能横移。机制只认<strong>输入角度</strong>，不认你按的是 A、D 还是 W。</p>
+        <div>
+          <h3>加速窗口跟着速度走</h3>
+          <p class="formula">锁死角 = arccos(上限 / 速度)</p>
+          <p>速度不超过上限时，锁死角是 0°，稍微偏开就能加速。速度 10.00 m/s、上限 2.00 m/s 时，锁死角是 arccos(0.20) = 78.46°，加速发生在 78.46° 到 90° 之间。常说的 80°~90° 窗口，是中高速时这条规则的外观。速度再高，窗口继续往 90° 收。</p>
+          <p>这一帧还能完整补上 0.50 m/s 时，最快加速角是还能吃满这一段的最小夹角。速度不超过 1.50 m/s 时为 0°；更高时约为 arccos((上限 − 0.50) / 速度)。速度 2.00 m/s 时约 41.41°。</p>
+        </div>
+        <div>
+          <h3>横移、换向和冲刺</h3>
+          <p>每补一次速，速度方向都会偏一点，还能加速的方向也跟着偏。镜头匀速跟着转，方向输入就能一直停在还能加速的一侧。速度慢时转快一点，速度快时转慢一点。键盘 A/D 自转大约相当于 12.00~12.50 m/s 时的最佳横移转速。</p>
+          <p>换向时，速度还停在旧的一侧。立刻改按另一侧，方向输入会先落到速度的另一边，夹角往往大于 90°，于是先减速。低速时先换键，等速度摆到新一侧，再跟镜头。高速横移时，键和鼠标可以更接近同时换。二段跳或冲刺后，速度方向会突然偏一下，鼠标要跟上新的加速区间。</p>
+          <p>冲刺要斜着放。想真正加速，冲刺方向偏离速度矢量 60° 以上；过了 90° 会减速。当前速度大于冲刺加速值的 80% 时，同向空中冲刺反而减速。具体角度见演示页的冲刺图。</p>
+        </div>
       </div>
     </section>
+    </div><!-- /board-theory -->
 
-    <!-- 2. 加速窗口 -->
-    <section id="window">
-      <p class="sec-label">02 · 全片最核心</p>
-      <h2>80° ~ 90° 加速窗口</h2>
-      <p class="sec-desc">拖动橙色速度箭头，或拉滑条改夹角。只有愿望方向落在速度矢量侧后那 10° 窄带里，你才会加速。</p>
-      <div class="grid-2">
+    <!-- ========== 演示 ========== -->
+    <div class="board" id="board-demo" data-board="demo">
+      <div class="board-intro">
+        <p class="sec-label">板块 B</p>
+        <h1>演示</h1>
+        <p class="sec-desc" style="margin-bottom:0;">用方向输入表盘看下一帧，再看完美角度和三次转向，以及转速和冲刺角。这里只演示概念，不要求操作手速。</p>
+      </div>
+
+    <section id="aim">
+      <p class="sec-label">01 · 方向输入</p>
+      <h2>指针指到哪，下一帧就往哪补</h2>
+      <p class="sec-desc">方向键加上视角，合出来的就是方向输入。这里用鼠标指针代替这一步：指针在表盘上的方向，就是下一帧的愿望方向。默认向前，速度 2.00 m/s。把指针移到表盘任意位置，看下一帧速度，以及这个方向还能加速多少；夹角超过 90° 时会减速。A 回到上一帧，D 进入下一帧，R 重置。鼠标停在表盘上，或先点一下表盘，这三个键就会生效。</p>
+      <div class="grid-2" style="margin-top:1rem;">
         <div class="panel">
-          <canvas id="cv-window" width="640" height="480"></canvas>
-          <div class="legend">
-            <span class="l-vel">速度矢量</span>
-            <span class="l-wish">愿望方向</span>
-            <span class="l-win">加速窗口 80°~90°</span>
-          </div>
+          <canvas id="cv-aim" width="640" height="460" tabindex="0" aria-label="方向输入表盘"></canvas>
           <div class="controls">
-            <label class="ctrl">夹角 θ = <span id="win-angle-label">85.00</span>°
-              <input type="range" id="win-angle" min="0" max="180" value="85" />
+            <label class="ctrl aim-speed-ctrl">当前速度
+              <span><input id="aim-speed-input" type="number" min="0" max="40" step="0.01" value="2.00" /> m/s</span>
             </label>
+            <label class="ctrl aim-speed-ctrl">或输入
+              <span><input id="aim-speed-u" type="number" min="0" max="1600" step="0.01" value="80.00" /> u/s</span>
+            </label>
+            <span class="aim-convert" id="aim-convert">80.00 u/s = 2.00 m/s</span>
+            <button class="btn btn-ghost" type="button" id="aim-prev" aria-label="上一帧，快捷键 A">A 上一帧</button>
+            <button class="btn btn-primary" type="button" id="aim-next" aria-label="下一帧，快捷键 D">下一帧 D</button>
+            <button class="btn btn-ghost" type="button" id="aim-reset" aria-label="重置，快捷键 R">R 重置</button>
+          </div>
+          <p class="tip" id="aim-map" style="margin-top:0.75rem;">方向输入 3 点 · 当前速度朝 12 点 · 2.00 m/s</p>
+          <div class="legend">
+            <span class="l-vel">当前速度</span>
+            <span class="l-wish">方向输入 / 下一帧补速</span>
+            <span class="l-face">下一帧速度</span>
+            <span class="l-best">最快加速角</span>
           </div>
         </div>
         <div class="side">
-          <div class="stat" id="win-zone-stat" data-zone="accel">
-            <span class="stat-label">当前区间</span>
-            <span class="stat-value"><span class="zone-badge zone-accel" id="win-zone">加速</span></span>
+          <div class="stat">
+            <span class="stat-label">帧</span>
+            <span class="stat-value" id="aim-frame">0</span>
+          </div>
+          <div class="stat" id="aim-zone-stat" data-zone="accel">
+            <span class="stat-label">下一帧判定</span>
+            <span class="stat-value"><span class="zone-badge zone-accel" id="aim-zone">加速</span></span>
           </div>
           <div class="stat">
-            <span class="stat-label">夹角</span>
-            <span class="stat-value" id="win-deg">85.00°</span>
+            <span class="stat-label">方向输入</span>
+            <span class="stat-value" id="aim-wish">3 点</span>
           </div>
           <div class="stat">
-            <span class="stat-label">效果</span>
-            <span class="stat-value" id="win-effect">获得空中加速</span>
+            <span class="stat-label">速度与方向输入夹角</span>
+            <span class="stat-value" id="aim-theta">90.00°</span>
           </div>
-          <div class="panel" style="padding:0.9rem;">
-            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.6rem;">判定一览</p>
-            <ul class="checklist">
-              <li>&lt; 80°：锁死，不加速也不减速</li>
-              <li>80°~90°：加速窗口（目标区）</li>
-              <li>&gt; 90°：减速，惩罚很重</li>
-            </ul>
+          <div class="stat">
+            <span class="stat-label">该方向已有投影</span>
+            <span class="stat-value" id="aim-proj">0.00 / 2.00 m/s</span>
           </div>
-          <p class="tip">空中横移本质：鼠标匀速同侧转，让窗口一直<strong>追着</strong>速度矢量跑。</p>
+          <div class="stat">
+            <span class="stat-label">还能加速</span>
+            <span class="stat-value" id="aim-room">2.00 m/s</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">下一帧速度变化</span>
+            <span class="stat-value" id="aim-delta">+0.06 m/s</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">下一帧速度</span>
+            <span class="stat-value" id="aim-next-speed">2.06 m/s · 12 点半</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">最快加速角</span>
+            <span class="stat-value" id="aim-best">41.41°</span>
+          </div>
+          <p class="tip" id="aim-explain">方向输入在 3 点，和前进速度差 90.00°。这个方向投影还是 0，还能加速 2.00 m/s，下一帧补 0.50 m/s。</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. 转速 -->
+    <section id="perfect">
+      <p class="sec-label">02 · 完美角度</p>
+      <h2>每一帧都放在最快加速角上</h2>
+      <p class="sec-desc">从向前 2.00 m/s 开始。每一帧都把方向输入放在当前速度旁边的最快加速角上，这一帧就能完整补上 0.50 m/s。整段 10.00 秒，按每秒 10 个教学帧播放。拖动进度条可以回看任意时刻，默认重复播放。播放速度可以调慢，方便逐帧看。速度升高后，最快加速角会往 90° 靠近，方向输入也跟着转。按键右侧的红点是鼠标，红线是它走过的轨迹。镜头往同一侧转时，红点会一直朝那边移动。</p>
+      <div class="demo-modes" id="perfect-sides">
+        <button class="btn btn-ghost active" type="button" data-side="1">向右</button>
+        <button class="btn btn-ghost" type="button" data-side="-1">向左</button>
+      </div>
+      <div class="panel" style="margin-top:1rem;">
+        <canvas id="cv-perfect" width="920" height="500" aria-label="完美角度方向输入演示"></canvas>
+        <div class="play-row">
+          <button class="btn btn-primary" type="button" id="perfect-play">暂停</button>
+          <button class="btn btn-ghost" type="button" id="perfect-restart">从头播放</button>
+          <input id="perfect-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度" />
+          <span class="play-time" id="perfect-time">0.00 / 10.00 s</span>
+          <label class="play-rate">播放速度
+            <select id="perfect-rate" aria-label="完美角度播放速度">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+          <label class="play-loop"><input id="perfect-loop" type="checkbox" checked /> 重复播放</label>
+        </div>
+        <p class="tip" id="perfect-map">教学帧 0 · 速度 2.00 m/s · 方向输入贴在最快加速角 41.41°</p>
+        <div class="legend">
+          <span class="l-vel">当前速度</span>
+          <span class="l-wish">方向输入</span>
+          <span class="l-best">最快加速角</span>
+          <span class="l-face">飞行轨迹</span>
+          <span class="l-mouse">鼠标轨迹</span>
+        </div>
+      </div>
+      <div class="perfect-stats">
+        <div class="stat">
+          <span class="stat-label">时间</span>
+          <span class="stat-value" id="perfect-clock">0.00 s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">教学帧</span>
+          <span class="stat-value" id="perfect-frame">0 / 100</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">当前速度</span>
+          <span class="stat-value" id="perfect-speed">2.00 m/s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">最快加速角</span>
+          <span class="stat-value" id="perfect-best">41.41°</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">方向输入夹角</span>
+          <span class="stat-value" id="perfect-theta">41.41°</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">该方向投影</span>
+          <span class="stat-value" id="perfect-proj">1.50 / 2.00 m/s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">这一帧补速</span>
+          <span class="stat-value" id="perfect-add">0.50 m/s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">下一帧速度</span>
+          <span class="stat-value" id="perfect-next">2.40 m/s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">已转过</span>
+          <span class="stat-value" id="perfect-turn">0.00°</span>
+        </div>
+      </div>
+      <p class="tip" id="perfect-explain">方向输入和黄色虚线重合。这个方向的投影停在 1.50 m/s，离上限还差 0.50 m/s，所以这一帧补满 0.50 m/s。</p>
+    </section>
+
+    <section id="turns">
+      <p class="sec-label">03 · 三次转向</p>
+      <h2>换三次方向，看速度怎么摆回来</h2>
+      <p class="sec-desc">先向右，把方向输入放在最快加速角上。随后换三次方向：2.00 秒改向左，4.50 秒改向右，7.00 秒再改向左。每次先换方向键，镜头先停住。换键时方向输入落到速度另一侧，夹角大于 90°，这一帧减速。速度摆到新一侧、夹角回到最快加速角后，镜头再沿新方向转。整段 10.00 秒，可以拖动进度回看，默认重复播放。播放速度可以调慢。按键右侧的红点跟着镜头走：向右转就一直右移，换向后先停住，再沿新方向一直移动。</p>
+      <div class="panel" style="margin-top:1rem;">
+        <canvas id="cv-turns" width="920" height="500" aria-label="三次转向演示"></canvas>
+        <div class="play-row">
+          <button class="btn btn-primary" type="button" id="turns-play">暂停</button>
+          <button class="btn btn-ghost" type="button" id="turns-restart">从头播放</button>
+          <input id="turns-progress" type="range" min="0" max="1000" value="0" step="1" aria-label="三次转向播放进度" />
+          <span class="play-time" id="turns-time">0.00 / 10.00 s</span>
+          <label class="play-rate">播放速度
+            <select id="turns-rate" aria-label="三次转向播放速度">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+          <label class="play-loop"><input id="turns-loop" type="checkbox" checked /> 重复播放</label>
+        </div>
+        <p class="tip" id="turns-map">教学帧 0 · 按住 D · 向右 · 速度 2.00 m/s</p>
+        <div class="legend">
+          <span class="l-vel">当前速度</span>
+          <span class="l-face">镜头朝向</span>
+          <span class="l-wish">方向输入</span>
+          <span class="l-best">最快加速角</span>
+          <span class="l-mouse">鼠标轨迹</span>
+        </div>
+      </div>
+      <div class="perfect-stats">
+        <div class="stat">
+          <span class="stat-label">时间</span>
+          <span class="stat-value" id="turns-clock">0.00 s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">教学帧</span>
+          <span class="stat-value" id="turns-frame">0 / 100</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">当前速度</span>
+          <span class="stat-value" id="turns-speed">2.00 m/s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">按键</span>
+          <span class="stat-value" id="turns-key">D</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">这一段</span>
+          <span class="stat-value" id="turns-phase">向右</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">方向输入夹角</span>
+          <span class="stat-value" id="turns-theta">41.41°</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">该方向投影</span>
+          <span class="stat-value" id="turns-proj">1.50 / 2.00 m/s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">下一帧判定</span>
+          <span class="stat-value"><span class="zone-badge zone-accel" id="turns-zone">加速</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">已完成转向</span>
+          <span class="stat-value" id="turns-count">0 / 3</span>
+        </div>
+      </div>
+      <p class="tip" id="turns-explain">按住 D，方向输入在速度右侧的最快加速角上。这一帧补满 0.50 m/s。</p>
+    </section>
+
+    <!-- 4. 转速 -->
     <section id="turn">
-      <p class="sec-label">03 · 转速基准</p>
+      <p class="sec-label">04 · 转速基准</p>
       <h2>快转慢 · 慢转快</h2>
-      <p class="sec-desc">拖动速度滑条，看「建议相对转速」。键盘 A/D 自转速度约等于 480~500 u/s 时的最佳横移转速——手感没建立时拿它当参照。</p>
+      <p class="sec-desc">拖动速度滑条，看「建议相对转速」。键盘 A/D 自转速度约等于 12.00~12.50 m/s 时的最佳横移转速——手感没建立时拿它当参照。</p>
       <div class="panel">
         <canvas id="cv-turn" width="900" height="260"></canvas>
         <div class="controls">
-          <label class="ctrl">当前速度 = <span id="turn-speed-label">500</span> u/s
+          <label class="ctrl">当前速度 = <span id="turn-speed-label">12.50</span> m/s
             <input type="range" id="turn-speed" min="80" max="900" value="500" />
           </label>
         </div>
@@ -744,26 +1240,28 @@
             <span class="stat-value" id="turn-hint">≈ 键盘转向基准</span>
           </div>
         </div>
+        <p class="tip">最优角会随加速后的速度矢量一起偏。实战不必死算角度，重点是<strong>转速和平滑度</strong>：越快越慢转；甩太快会掉进 &gt;90° 而减速。</p>
       </div>
     </section>
 
-    <!-- 4. 冲刺角度 -->
+
+    <!-- 6. 冲刺角度 -->
     <section id="dash">
-      <p class="sec-label">04 · 空中冲刺角度学</p>
+      <p class="sec-label">05 · 空中冲刺角度学</p>
       <h2>斜着冲，不要同向莽</h2>
       <p class="sec-desc">调节当前速度与冲刺档位，看最佳冲刺角。想真正加速，方向要偏离速度矢量 60° 以上；宁窄勿宽——过了 90° 直接吃减速。</p>
       <div class="grid-2">
         <div class="panel">
           <canvas id="cv-dash" width="640" height="480"></canvas>
           <div class="controls">
-            <label class="ctrl">当前速度 = <span id="dash-speed-label">500</span> u/s
+            <label class="ctrl">当前速度 = <span id="dash-speed-label">12.50</span> m/s
               <input type="range" id="dash-speed" min="200" max="1000" value="500" />
             </label>
             <label class="ctrl">冲刺档位
               <select id="dash-bucket" style="margin-top:0.3rem;padding:0.35rem;background:var(--bg-1);color:var(--text);border:1px solid var(--line);border-radius:3px;">
-                <option value="732">Bucket 1 · 732 u/s</option>
-                <option value="670">Bucket 2 · 670 u/s</option>
-                <option value="642">Bucket 3 · 642 u/s</option>
+                <option value="732">Bucket 1 · 18.30 m/s</option>
+                <option value="670">Bucket 2 · 16.75 m/s</option>
+                <option value="642">Bucket 3 · 16.05 m/s</option>
               </select>
             </label>
             <label class="ctrl" style="flex:0 0 auto;">
@@ -781,7 +1279,7 @@
           </div>
           <div class="stat">
             <span class="stat-label">同向加速上限</span>
-            <span class="stat-value" id="dash-cap">732.00 u/s</span>
+            <span class="stat-value" id="dash-cap">18.30 m/s</span>
           </div>
           <div class="stat">
             <span class="stat-label">同向冲刺判定</span>
@@ -796,34 +1294,50 @@
               <tr><td>接近 2 倍</td><td>~90°</td></tr>
             </table>
           </div>
-          <p class="tip">冲刺末端会扣掉超出 80 u/s 部分最多 20%（不低于 ~480）。当前速 &gt; 冲刺加速值的 80% 时，<strong>同向空中冲刺反而减速</strong>。滑索冲刺免除该惩罚。</p>
+          <p class="tip">冲刺末端会扣掉超出 2.00 m/s 部分最多 20%（不低于 ~12.00 m/s）。当前速 &gt; 冲刺加速值的 80% 时，<strong>同向空中冲刺反而减速</strong>。滑索冲刺免除该惩罚。</p>
           <p class="tip">滑索落地口诀：按住 W+A/D，镜头朝冲刺方向再转 <strong>10~20°</strong>（合成约 65°）。</p>
         </div>
       </div>
     </section>
-    </div><!-- /board-theory -->
+    </div><!-- /board-demo -->
 
     <!-- ========== 实操 ========== -->
     <div class="board" id="board-practice" data-board="practice">
       <div class="board-intro">
-        <p class="sec-label">板块 B</p>
+        <p class="sec-label">板块 C</p>
         <h1>实操</h1>
         <p class="sec-desc" style="margin-bottom:0;">在中间区域<strong style="color:var(--vel)">点击开始</strong>。视角永远朝前（跟拍角色）；转鼠标时地面网格在转，用 2D 模拟 3D 转向。<strong style="color:var(--vel)">R</strong> 重置。</p>
+        <p class="tip practice-note">这里只是模拟游戏行为。实际体验可能和游戏有出入。有条件的话，最好在游戏里面练习。</p>
       </div>
 
     <!-- 横移模拟 -->
     <section id="sim">
       <p class="sec-label">01 · 手感实验室</p>
       <h2>空中横移模拟器</h2>
-      <p class="sec-desc">点击中央开练。摄像机始终朝前，角色固定在画面中心；鼠标左右转视角时，地上网格跟着转。WASD 相对镜头；只有愿望与速度夹角在 80°~90° 才加速。</p>
+      <p class="sec-desc">点击中央开练。开练后鼠标锁定，光标离开窗口边缘也能继续转。摄像机始终朝前，角色固定在画面中心；鼠标左右转视角时，地上网格跟着转。WASD 相对镜头；只有速度在愿望方向上的投影还没顶满时才会加速。每一帧按设定时长结算，默认 16.6 ms，投影没顶满时这一帧最多沿方向输入补 0.50 m/s。开练前可以设初始速度，重置后回到这个速度。</p>
 
       <div class="sim-arena">
+        <div class="sim-speed-set">
+          <label>初始速度
+            <input id="sim-start-speed" type="number" min="0" max="40" step="0.01" value="10.00" />
+            m/s
+          </label>
+          <label>或输入
+            <input id="sim-start-u" type="number" min="0" max="1600" step="0.01" value="400.00" />
+            u/s
+          </label>
+          <span class="aim-convert" id="sim-start-convert">400.00 u/s = 10.00 m/s</span>
+          <label>一帧
+            <input id="sim-frame-ms" type="number" min="1" max="100" step="0.1" value="16.6" />
+            ms
+          </label>
+        </div>
         <div class="sim-stage" id="sim-stage">
           <canvas id="cv-sim" width="900" height="560"></canvas>
           <div class="sim-overlay" id="sim-overlay">
             <div class="sim-overlay-kbd">点击开始</div>
-            <p class="sim-overlay-hint">在此区域点击，鼠标已对准操作区</p>
-            <p class="sim-overlay-sub">R 重置 · WASD 移动 · 鼠标转向</p>
+            <p class="sim-overlay-hint">点击开始后锁定鼠标，滑出窗口边缘也能继续转</p>
+            <p class="sim-overlay-sub">Esc 暂停 · R 重置 · WASD 移动 · 鼠标转向</p>
           </div>
         </div>
 
@@ -834,7 +1348,7 @@
           </div>
           <div class="stat">
             <span class="stat-label">速度</span>
-            <span class="stat-value" id="sim-speed">0.00 u/s</span>
+            <span class="stat-value" id="sim-speed">10.00 m/s</span>
           </div>
           <div class="stat">
             <span class="stat-label">愿望夹角</span>
@@ -842,7 +1356,7 @@
           </div>
           <div class="stat">
             <span class="stat-label">空中加速档</span>
-            <span class="stat-value" id="sim-accel">80.00 u/s</span>
+            <span class="stat-value" id="sim-accel">2.00 m/s</span>
           </div>
           <div class="stat">
             <span class="stat-label">状态</span>
@@ -871,8 +1385,8 @@
         </div>
 
         <div class="sim-tips">
-          <p class="tip"><strong>速度越低，方向键越好使</strong>：静止时按 A/D 会向镜头左/右加速平移（大约到 80 u/s）。速度越高，同样补速对方向的影响越小；高速下夹角过小会锁死——所以要转鼠标追窗口。</p>
-          <p class="tip">口诀：<strong>速度慢 → 鼠标转快；速度快 → 鼠标转慢</strong>。</p>
+          <p class="tip"><strong>速度越低，方向键越好使</strong>：静止时按 A/D 会向镜头左/右加速平移（大约到 2.00 m/s）。速度越高，同样补速对方向的影响越小；高速下夹角过小会锁死——所以要转鼠标追窗口。</p>
+          <p class="tip">口诀：<strong>速度慢 → 鼠标转快；速度快 → 鼠标转慢</strong>。左右换向：先换键，稍等速度摆回来，再跟镜头。</p>
         </div>
       </div>
     </section>
@@ -881,23 +1395,24 @@
     <section id="drill">
       <p class="sec-label">02 · 官方练法</p>
       <h2>怎么练到 400+</h2>
-      <p class="sec-desc">模拟器练完手感，进练习房把窗口钉实。</p>
+      <p class="sec-desc">这里只是模拟游戏行为，实际体验可能和游戏有出入。有条件的话，最好在游戏里面练习。模拟器里熟悉手感后，进练习房把窗口钉实。</p>
       <div class="panel">
         <ul class="checklist">
           <li>练习房 F7 开控制台，<code>cl_showpos 1</code> 显示速度</li>
-          <li><code>sv_gravity 0</code>：跳到天花板高度，零重力练横移；稳定保持 400+ u/s 算出师</li>
-          <li>转速：慢转快、快转慢；以键盘转向 ≈ 500 u/s 为基准</li>
-          <li>换向：低速先换键后甩鼠标；高速可同步甚至先转（Strafing 201 修正）</li>
+          <li><code>sv_gravity 0</code>：跳到天花板高度，零重力练横移；稳定保持 10.00+ m/s 算出师</li>
+          <li>转速：慢转快、快转慢；以键盘转向 ≈ 12.50 m/s 为基准</li>
+          <li>换向：先换键、稍等速度摆到新一侧，再跟镜头；同时猛甩会多掉速。高速才考虑键鼠更接近同时换</li>
+          <li>空中别闲着：左右交替 strafe，侧向输入能另开一条加速，比直飞更快更远</li>
           <li>二段跳 / 冲刺后速度矢量会突然偏——鼠标快甩一下追上新窗口</li>
           <li>滑索：落线 → 朝冲刺方向转 10~20° → 冲刺，宁窄勿宽</li>
         </ul>
-        <p class="tip" style="margin-top:1rem;">一句话：013 教你「追着 80°~90° 窗口转鼠标」；017 告诉你「窗口背后的数值，以及空中冲刺要斜着 60°~90° 放、800 速以后别同向冲」。</p>
+        <p class="tip" style="margin-top:1rem;">一句话：投影没顶满才能加速；窗口随速度变；换向先等速度摆回来；冲刺要斜着 60°~90° 放，20.00 m/s 以后别同向冲。</p>
       </div>
     </section>
     </div><!-- /board-practice -->
 
     <footer>
-      基于 Leif《空中横移》《空中控制》理论整理 · 教学近似模型，非游戏内精确复刻
+      基于 Leif、Idkhi 的空中转向理论整理 · 教学近似模型，非游戏内精确复刻
     </footer>
   </div>
 
@@ -906,6 +1421,10 @@
     const TAU = Math.PI * 2;
     const deg = (r) => r * 180 / Math.PI;
     const rad = (d) => d * Math.PI / 180;
+    // 80 u/s = 2 m/s → 1 m/s = 40 u/s
+    const U_PER_MS = 40;
+    const ms = (u) => (u / U_PER_MS).toFixed(2);
+    const msLabel = (u) => ms(u) + " m/s";
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const normAngle = (a) => {
       while (a > Math.PI) a -= TAU;
@@ -914,10 +1433,137 @@
     };
     const angDiff = (a, b) => Math.abs(normAngle(a - b));
 
-    function zoneOf(thetaDeg) {
-      if (thetaDeg < 80) return { id: "lock", label: "锁死", effect: "无加速、无减速", cls: "zone-lock" };
-      if (thetaDeg <= 90) return { id: "accel", label: "加速", effect: "获得空中加速", cls: "zone-accel" };
-      return { id: "brake", label: "减速", effect: "强烈减速惩罚", cls: "zone-brake" };
+    function drawKeyCap(ctx, x, y, name, on) {
+      const size = 22;
+      ctx.fillStyle = on ? "rgba(126, 184, 255, 0.24)" : "rgba(16, 22, 30, 0.96)";
+      ctx.strokeStyle = on ? "#7eb8ff" : "rgba(180, 200, 220, 0.38)";
+      ctx.lineWidth = 1.2;
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(x - size / 2, y - size / 2, size, size, 3);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.fillRect(x - size / 2, y - size / 2, size, size);
+        ctx.strokeRect(x - size / 2, y - size / 2, size, size);
+      }
+      ctx.fillStyle = on ? "#7eb8ff" : "#d5dee6";
+      ctx.font = (on ? "700 " : "600 ") + "12px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(name, x, y + 0.5);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+    }
+
+    function drawWasdPad(ctx, x, y, active) {
+      const gap = 26;
+      ctx.fillStyle = "#8a9aab";
+      ctx.font = "600 11px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("按键", x, y - 40);
+      ctx.textAlign = "left";
+      drawKeyCap(ctx, x, y - gap, "W", active === "W");
+      drawKeyCap(ctx, x - gap, y, "A", active === "A");
+      drawKeyCap(ctx, x, y, "S", active === "S");
+      drawKeyCap(ctx, x + gap, y, "D", active === "D");
+    }
+
+    function drawMouseTrail(ctx, box, frames, sample, yawDelta) {
+      const dir = yawDelta > 0.001 ? 1 : yawDelta < -0.001 ? -1 : 0;
+      let lo = Infinity;
+      let hi = -Infinity;
+      frames.forEach((frame) => {
+        lo = Math.min(lo, frame.mouse);
+        hi = Math.max(hi, frame.mouse);
+      });
+      if (hi - lo < 1e-4) {
+        lo -= 0.2;
+        hi += 0.2;
+      }
+      const padX = 16;
+      const innerL = box.x + padX;
+      const innerR = box.x + box.w - padX;
+      const midY = box.y + box.h / 2;
+      const mapX = (mouse) => innerL + ((mouse - lo) / (hi - lo)) * (innerR - innerL);
+      const mouseNow = sample.cur.mouse + (sample.next.mouse - sample.cur.mouse) * sample.frac;
+
+      ctx.fillStyle = "#8a9aab";
+      ctx.font = "600 11px 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("鼠标", box.x, box.y - 8);
+      ctx.fillStyle = dir === 0 ? "#8a9aab" : "#ff5c5c";
+      ctx.textAlign = "right";
+      ctx.fillText(dir > 0 ? "右移" : dir < 0 ? "左移" : "停住", box.x + box.w, box.y - 8);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "rgba(16, 22, 30, 0.96)";
+      ctx.strokeStyle = "rgba(180, 200, 220, 0.38)";
+      ctx.lineWidth = 1.2;
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(box.x, box.y, box.w, box.h, 8);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.fillRect(box.x, box.y, box.w, box.h);
+        ctx.strokeRect(box.x, box.y, box.w, box.h);
+      }
+
+      ctx.strokeStyle = "#ff5c5c";
+      ctx.lineWidth = 2.2;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      for (let i = 0; i <= sample.i; i++) {
+        const px = mapX(frames[i].mouse);
+        if (i === 0) ctx.moveTo(px, midY);
+        else ctx.lineTo(px, midY);
+      }
+      const nx = mapX(mouseNow);
+      ctx.lineTo(nx, midY);
+      ctx.stroke();
+
+      ctx.fillStyle = "#8a9aab";
+      ctx.beginPath();
+      ctx.arc(mapX(frames[0].mouse), midY, 2.6, 0, TAU);
+      ctx.fill();
+
+      ctx.fillStyle = "#ff5c5c";
+      ctx.beginPath();
+      ctx.arc(nx, midY, 4.6, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 220, 220, 0.9)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    function drawWasdMarks(ctx, cx, cy, radius, yaw, active) {
+      const marks = [
+        ["W", yaw],
+        ["D", yaw + Math.PI / 2],
+        ["S", yaw + Math.PI],
+        ["A", yaw - Math.PI / 2],
+      ];
+      marks.forEach(([name, ang]) => {
+        const on = name === active;
+        ctx.font = (on ? "700 " : "600 ") + "13px 'IBM Plex Sans', sans-serif";
+        ctx.fillStyle = on ? "#7eb8ff" : "#d5dee6";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(name, cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
+      });
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+    }
+
+    function airCapForSpeed(speed) {
+      return speed > 700 ? 50 : 80;
+    }
+
+    function lockAngleDeg(speed, cap = airCapForSpeed(speed)) {
+      if (speed <= cap) return 0;
+      return Math.acos(clamp(cap / speed, 0, 1)) * 180 / Math.PI;
     }
 
     function applyZoneBadge(el, zone) {
@@ -1011,211 +1657,1266 @@
       return { w: canvas.width, h: canvas.height, dpr };
     }
 
-    // ——— 1. Vector demo ———
-    (function initVector() {
-      const canvas = document.getElementById("cv-vector");
+    (function initWishFigure() {
+      const canvas = document.getElementById("cv-wish");
       const ctx = canvas.getContext("2d");
-      const keySel = document.getElementById("vec-key");
-      const NORTH = -Math.PI / 2; // 画布上方 = 前进
-      let velAng = NORTH;
-      let faceAng = NORTH + rad(40);
-      let drag = null;
+      const caption = document.getElementById("wish-caption");
+      const buttons = [...document.querySelectorAll("#wish-keys .key")];
+      const NORTH = -Math.PI / 2;
+      const KEYS = { w: 0, d: 3, s: 6, a: 9 };
+      let key = "d";
 
-      function wishAng() {
-        return faceAng + rad(+keySel.value);
+      function hourAngle(hour) {
+        const h = ((hour % 12) + 12) % 12;
+        return NORTH + h * Math.PI / 6;
       }
 
-      function hit(mx, my, ang, len) {
-        const cx = canvas.width / 2, cy = canvas.height / 2 + 10;
-        const tipx = cx + Math.cos(ang) * len;
-        const tipy = cy + Math.sin(ang) * len;
-        return Math.hypot(mx - tipx, my - tipy) < 28;
+      function hourLabel(hour) {
+        const h = ((Math.round(hour) % 12) + 12) % 12;
+        return (h === 0 ? 12 : h) + " 点";
       }
 
-      function pointer(e) {
-        const r = canvas.getBoundingClientRect();
-        return {
-          x: (e.clientX - r.left) * (canvas.width / r.width),
-          y: (e.clientY - r.top) * (canvas.height / r.height),
-        };
-      }
-
-      canvas.addEventListener("pointerdown", (e) => {
-        const p = pointer(e);
-        if (hit(p.x, p.y, velAng, 150)) drag = "vel";
-        else if (hit(p.x, p.y, faceAng, 120)) drag = "face";
-        canvas.setPointerCapture(e.pointerId);
-      });
-      canvas.addEventListener("pointermove", (e) => {
-        if (!drag) return;
-        const p = pointer(e);
-        const cx = canvas.width / 2, cy = canvas.height / 2 + 10;
-        const a = Math.atan2(p.y - cy, p.x - cx);
-        if (drag === "vel") velAng = a;
-        else faceAng = a;
-        draw();
-      });
-      canvas.addEventListener("pointerup", () => { drag = null; });
-      keySel.addEventListener("change", draw);
-
-      function draw() {
-        const w = canvas.width, h = canvas.height;
-        const cx = w / 2, cy = h / 2 + 10;
-        ctx.clearRect(0, 0, w, h);
-
-        // grid
-        ctx.strokeStyle = "rgba(180,200,220,0.06)";
-        ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-
-        drawRing(ctx, cx, cy, 160, "#8a9aab", 0.25);
-        drawRing(ctx, cx, cy, 100, "#8a9aab", 0.15);
-
-        const wa = wishAng();
-        const theta = deg(angDiff(wa, velAng));
-        const z = zoneOf(theta);
-
-        // faint wish
-        const faceWishSame = angDiff(wa, faceAng) < rad(8);
-        if (faceWishSame) {
-          drawArrow(ctx, cx, cy, faceAng, 120, "#3ecfbf", 3, "面朝 = 愿望方向", 1);
-        } else {
-          drawArrow(ctx, cx, cy, wa, 100, "#7eb8ff", 2.5, "愿望方向", -1);
-          drawArrow(ctx, cx, cy, faceAng, 120, "#3ecfbf", 3, "面朝/镜头", 1);
-        }
-        drawArrow(ctx, cx, cy, velAng, 150, "#f0a030", 3.5, "速度矢量", -1);
-
-        // player
-        ctx.beginPath();
-        ctx.arc(cx, cy, 14, 0, TAU);
-        ctx.fillStyle = "#1c2430";
-        ctx.fill();
-        ctx.strokeStyle = "#e8eef4";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
+      function drawDial(cx, cy, viewHour, title) {
+        const R = 100;
         ctx.fillStyle = "#e8eef4";
         ctx.font = "600 14px 'IBM Plex Sans', sans-serif";
-        ctx.fillText("拖动箭头尖端", 24, 32);
-        ctx.fillStyle = "#8a9aab";
-        ctx.font = "500 13px 'IBM Plex Mono', monospace";
-        ctx.fillText(`愿望夹角 θ = ${theta.toFixed(2)}°  ·  ${z.label}`, 24, 54);
-      }
-      draw();
-    })();
-
-    // ——— 2. Window ———
-    (function initWindow() {
-      const canvas = document.getElementById("cv-window");
-      const ctx = canvas.getContext("2d");
-      const slider = document.getElementById("win-angle");
-      const label = document.getElementById("win-angle-label");
-      let theta = 85;
-      let drag = false;
-
-      function setTheta(t) {
-        theta = clamp(t, 0, 180);
-        slider.value = String(Math.round(theta));
-        label.textContent = theta.toFixed(2);
-        updateUI();
-        draw();
-      }
-
-      function updateUI() {
-        const z = zoneOf(theta);
-        applyZoneBadge(document.getElementById("win-zone"), z);
-        document.getElementById("win-zone-stat").dataset.zone = z.id;
-        document.getElementById("win-deg").textContent = theta.toFixed(2) + "°";
-        document.getElementById("win-effect").textContent = z.effect;
-      }
-
-      slider.addEventListener("input", () => setTheta(+slider.value));
-
-      function pointer(e) {
-        const r = canvas.getBoundingClientRect();
-        return {
-          x: (e.clientX - r.left) * (canvas.width / r.width),
-          y: (e.clientY - r.top) * (canvas.height / r.height),
-        };
-      }
-
-      canvas.addEventListener("pointerdown", (e) => {
-        drag = true;
-        canvas.setPointerCapture(e.pointerId);
-        move(e);
-      });
-      canvas.addEventListener("pointermove", (e) => { if (drag) move(e); });
-      canvas.addEventListener("pointerup", () => { drag = false; });
-
-      const VEL = -Math.PI / 2; // 北方 = 前进
-
-      function move(e) {
-        const p = pointer(e);
-        const cx = canvas.width / 2, cy = canvas.height / 2;
-        const wish = Math.atan2(p.y - cy, p.x - cx);
-        const rel = normAngle(wish - VEL);
-        setTheta(Math.abs(rel) * 180 / Math.PI);
-        canvas._wishSign = Math.sign(rel) || 1;
-      }
-
-      function draw() {
-        const w = canvas.width, h = canvas.height;
-        const cx = w / 2, cy = h / 2;
-        const R = 170;
-        ctx.clearRect(0, 0, w, h);
-
-        ctx.strokeStyle = "rgba(180,200,220,0.06)";
-        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
-        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
-
-        const sign = canvas._wishSign || 1;
-        const base = VEL;
-        for (const s of [-1, 1]) {
-          sector(ctx, cx, cy, R, base + rad(s * 0), base + rad(s * 80), "rgba(138,154,171,0.12)");
-          sector(ctx, cx, cy, R, base + rad(s * 80), base + rad(s * 90), "rgba(61,214,140,0.28)");
-          sector(ctx, cx, cy, R, base + rad(s * 90), base + rad(s * 180), "rgba(255,107,107,0.12)");
-        }
+        ctx.textAlign = "center";
+        ctx.fillText(title, cx, 26);
 
         drawRing(ctx, cx, cy, R, "#8a9aab", 0.35);
+        drawRing(ctx, cx, cy, R * 0.62, "#8a9aab", 0.16);
 
+        ctx.font = "500 12px 'IBM Plex Mono', monospace";
         ctx.fillStyle = "#8a9aab";
-        ctx.font = "500 11px 'IBM Plex Mono', monospace";
-        ctx.fillText("锁死 <80°", cx + 28, cy - 70);
-        ctx.fillStyle = "#3dd68c";
-        ctx.fillText("窗口", cx + R - 36, cy - 8);
-        ctx.fillStyle = "#ff6b6b";
-        ctx.fillText(">90° 减速", cx + 36, cy + 70);
-        ctx.fillStyle = "#f0a030";
-        ctx.fillText("北 · 前进", cx - 28, cy - R - 10);
+        [12, 3, 6, 9].forEach((hour) => {
+          const a = hourAngle(hour);
+          ctx.fillText(String(hour), cx + Math.cos(a) * (R + 34), cy + Math.sin(a) * (R + 34) + 4);
+        });
 
-        const wishA = VEL + rad(sign * theta);
-        drawArrow(ctx, cx, cy, VEL, R * 0.92, "#f0a030", 3.5, "速度矢量", 1);
-        drawArrow(ctx, cx, cy, wishA, R * 0.78, "#7eb8ff", 3, "愿望方向", -1);
+        const marks = [
+          ["W", viewHour],
+          ["D", viewHour + 3],
+          ["S", viewHour + 6],
+          ["A", viewHour + 9],
+        ];
+        marks.forEach(([name, hour]) => {
+          const a = hourAngle(hour);
+          const on = name.toLowerCase() === key;
+          ctx.font = (on ? "700 " : "600 ") + "13px 'IBM Plex Sans', sans-serif";
+          ctx.fillStyle = on ? "#7eb8ff" : "#d5dee6";
+          ctx.fillText(name, cx + Math.cos(a) * (R + 16), cy + Math.sin(a) * (R + 16) + 4);
+        });
+
+        const velAng = hourAngle(12);
+        const faceAng = hourAngle(viewHour);
+        const wishAng = hourAngle(viewHour + KEYS[key]);
+        const sameFaceWish = Math.abs(normAngle(faceAng - wishAng)) < 0.01;
+        drawArrow(ctx, cx, cy, wishAng, 90, "#7eb8ff", 2.4);
+        drawArrow(ctx, cx, cy, faceAng, sameFaceWish ? 68 : 76, "#3ecfbf", 2.8);
+        drawArrow(ctx, cx, cy, velAng, 48, "#f0a030", 3.4);
 
         ctx.beginPath();
-        ctx.arc(cx, cy, 12, 0, TAU);
+        ctx.arc(cx, cy, 8, 0, TAU);
         ctx.fillStyle = "#1c2430";
         ctx.fill();
         ctx.strokeStyle = "#e8eef4";
         ctx.lineWidth = 2;
         ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, 48, VEL, wishA, sign < 0);
-        ctx.strokeStyle = "#e8eef4";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.fillStyle = "#e8eef4";
-        ctx.font = "600 13px 'IBM Plex Mono', monospace";
-        const labelA = VEL + rad(sign * theta * 0.5);
-        ctx.fillText(theta.toFixed(2) + "°", cx + Math.cos(labelA) * 62 - 12, cy + Math.sin(labelA) * 62);
+        ctx.textAlign = "left";
       }
 
-      canvas._wishSign = 1;
-      updateUI();
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawDial(196, 200, 12, "镜头朝 12 点");
+        drawDial(564, 200, 11, "镜头朝 11 点");
+        const wish12 = hourLabel(12 + KEYS[key]);
+        const wish11 = hourLabel(11 + KEYS[key]);
+        caption.textContent = "速度朝 12 点。镜头朝 12 点时按 " + key.toUpperCase() + "，方向输入在 " + wish12 + "。镜头转到 11 点后，" + key.toUpperCase() + " 跟着转到 " + wish11 + "。";
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          key = btn.dataset.key;
+          buttons.forEach((item) => item.classList.toggle("on", item === btn));
+          draw();
+        });
+      });
       draw();
     })();
+
+    (function initAim() {
+      const canvas = document.getElementById("cv-aim");
+      const ctx = canvas.getContext("2d");
+      const NORTH = -Math.PI / 2;
+      const STEP = 0.5;
+      const PX = 34;
+      let wish = 0;
+      let history = [{ vx: 0, vy: -2 }];
+      let hot = false;
+
+      function capFor(speed) {
+        return speed > 17.5 ? 1.25 : 2;
+      }
+
+      function clockHalf(ang) {
+        const cw = deg(normAngle(ang - NORTH));
+        const step = ((Math.round(cw / 15) % 24) + 24) % 24;
+        const hour = Math.floor(step / 2);
+        const h = hour === 0 ? 12 : hour;
+        return step % 2 === 0 ? h + " 点" : h + " 点半";
+      }
+
+      function shown(n) {
+        return Math.abs(n) < 0.005 ? 0 : n;
+      }
+
+      function state() {
+        return history[history.length - 1];
+      }
+
+      function predict() {
+        const cur = state();
+        const speed = Math.hypot(cur.vx, cur.vy);
+        const cap = capFor(speed);
+        const velAng = speed < 1e-6 ? wish : Math.atan2(cur.vy, cur.vx);
+        const theta = speed < 1e-6 ? 0 : deg(angDiff(wish, velAng));
+        const proj = speed < 1e-6 ? 0 : cur.vx * Math.cos(wish) + cur.vy * Math.sin(wish);
+        const room = Math.max(0, cap - proj);
+        let add = 0;
+        let zone = { id: "lock", label: "锁死", cls: "zone-lock" };
+        if (proj < cap - 1e-9) {
+          add = Math.min(STEP, room);
+          zone = proj < -1e-6
+            ? { id: "brake", label: "减速", cls: "zone-brake" }
+            : { id: "accel", label: "加速", cls: "zone-accel" };
+        }
+        const nx = cur.vx + Math.cos(wish) * add;
+        const ny = cur.vy + Math.sin(wish) * add;
+        const nextSpeed = Math.hypot(nx, ny);
+        return { speed, cap, velAng, theta, proj, room, add, zone, nx, ny, nextSpeed, delta: nextSpeed - speed };
+      }
+
+      function tag(text, x, y, color) {
+        const w = canvas.width, h = canvas.height;
+        ctx.font = "600 12px 'IBM Plex Sans', sans-serif";
+        const tw = ctx.measureText(text).width;
+        const bw = tw + 10, bh = 18;
+        const lx = clamp(x, bw / 2 + 4, w - bw / 2 - 4);
+        const ly = clamp(y, bh / 2 + 4, h - bh / 2 - 4);
+        ctx.fillStyle = "rgba(8, 12, 16, 0.92)";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, 3);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, lx, ly);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+      }
+
+      function drawDashArrow(angle, len, color) {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2 + 4;
+        const ex = cx + Math.cos(angle) * len;
+        const ey = cy + Math.sin(angle) * len;
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - Math.cos(angle - 0.4) * 11, ey - Math.sin(angle - 0.4) * 11);
+        ctx.lineTo(ex - Math.cos(angle + 0.4) * 11, ey - Math.sin(angle + 0.4) * 11);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function bestAngleDeg(speed, cap) {
+        if (speed <= cap - STEP + 1e-9) return 0;
+        return deg(Math.acos(clamp((cap - STEP) / speed, -1, 1)));
+      }
+
+      function drawBestRays(velAng, bestDeg) {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2 + 4;
+        const len = 198;
+        const sides = bestDeg < 0.05 ? [0] : [-1, 1];
+        ctx.save();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = "#f0d27a";
+        ctx.lineWidth = 1.8;
+        sides.forEach((side) => {
+          const ang = velAng + rad(bestDeg) * side;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len);
+          ctx.stroke();
+        });
+        ctx.restore();
+        const labelAng = velAng - rad(bestDeg < 0.05 ? 28 : bestDeg);
+        tag("最快加速 " + bestDeg.toFixed(2) + "°", cx + Math.cos(labelAng) * 184, cy + Math.sin(labelAng) * 184, "#f0d27a");
+      }
+
+      function syncSpeedInput(speed) {
+        const input = document.getElementById("aim-speed-input");
+        const units = document.getElementById("aim-speed-u");
+        if (document.activeElement !== input) input.value = speed.toFixed(2);
+        if (document.activeElement !== units) units.value = (speed * U_PER_MS).toFixed(2);
+        if (document.activeElement === input) units.value = (speed * U_PER_MS).toFixed(2);
+        if (document.activeElement === units) input.value = speed.toFixed(2);
+        document.getElementById("aim-convert").textContent = (speed * U_PER_MS).toFixed(2) + " u/s = " + speed.toFixed(2) + " m/s";
+      }
+
+      function setCurrentSpeed(raw) {
+        const speed = clamp(Number(raw), 0, 40);
+        if (!Number.isFinite(speed)) return;
+        const cur = state();
+        const old = Math.hypot(cur.vx, cur.vy);
+        const ang = old < 1e-6 ? NORTH : Math.atan2(cur.vy, cur.vx);
+        cur.vx = Math.cos(ang) * speed;
+        cur.vy = Math.sin(ang) * speed;
+        draw();
+      }
+
+      function explain(pred) {
+        const wishText = clockHalf(wish);
+        if (pred.zone.id === "lock") {
+          return "方向输入在 " + wishText + "，这个方向投影已经到 " + pred.cap.toFixed(2) + " m/s，还能加速 0.00 m/s。下一帧速度仍是 " + pred.nextSpeed.toFixed(2) + " m/s。";
+        }
+        if (pred.zone.id === "brake") {
+          return "方向输入在 " + wishText + "，夹角 " + pred.theta.toFixed(2) + "°，已经超过 90°。下一帧沿这个方向补 " + pred.add.toFixed(2) + " m/s，速度从 " + pred.speed.toFixed(2) + " 变到 " + pred.nextSpeed.toFixed(2) + " m/s。";
+        }
+        return "方向输入在 " + wishText + "，夹角 " + pred.theta.toFixed(2) + "°。这个方向还能加速 " + pred.room.toFixed(2) + " m/s，下一帧补 " + pred.add.toFixed(2) + " m/s，速度变成 " + pred.nextSpeed.toFixed(2) + " m/s，朝 " + clockHalf(Math.atan2(pred.ny, pred.nx)) + "。";
+      }
+
+      function draw() {
+        const pred = predict();
+        const cur = state();
+        const w = canvas.width, h = canvas.height;
+        const cx = w / 2, cy = h / 2 + 4;
+        const R = 148;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#0a1016";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(180,200,220,0.28)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.stroke();
+        for (let i = 0; i < 12; i++) {
+          const a = NORTH + rad(i * 30);
+          const major = i % 3 === 0;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * (R - (major ? 12 : 7)), cy + Math.sin(a) * (R - (major ? 12 : 7)));
+          ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+          ctx.stroke();
+          ctx.fillStyle = major ? "#c5d0da" : "#7d8b99";
+          ctx.font = (major ? "700 13px" : "600 11px") + " 'IBM Plex Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(i === 0 ? 12 : i), cx + Math.cos(a) * (R + 16), cy + Math.sin(a) * (R + 16));
+        }
+
+        const bestDeg = bestAngleDeg(pred.speed, pred.cap);
+        if (pred.speed > 1e-6) drawBestRays(pred.velAng, bestDeg);
+
+        if (pred.speed > 1e-6 && pred.theta > 0.4) {
+          const delta = normAngle(wish - pred.velAng);
+          ctx.strokeStyle = "rgba(232,238,244,0.7)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 42, pred.velAng, pred.velAng + delta, delta < 0);
+          ctx.stroke();
+          const mid = pred.velAng + delta / 2;
+          tag("夹角 " + pred.theta.toFixed(2) + "°", cx + Math.cos(mid) * 78, cy + Math.sin(mid) * 78, "#e8eef4");
+        }
+
+        drawArrow(ctx, cx, cy, wish, 112, "#7eb8ff", 2);
+        tag("方向输入 " + clockHalf(wish), cx + Math.cos(wish) * (R + 36), cy + Math.sin(wish) * (R + 36), "#7eb8ff");
+
+        const velLen = Math.min(R - 10, Math.max(28, pred.speed * PX));
+        drawArrow(ctx, cx, cy, pred.velAng, velLen, "#f0a030", 3.2);
+        tag("当前 " + clockHalf(pred.velAng) + " " + pred.speed.toFixed(2), cx + Math.cos(pred.velAng) * (velLen + 18) + Math.sin(pred.velAng) * 62, cy + Math.sin(pred.velAng) * (velLen + 18) - Math.cos(pred.velAng) * 62, "#f0a030");
+
+        const nextAng = pred.nextSpeed < 1e-6 ? wish : Math.atan2(pred.ny, pred.nx);
+        const nextLen = Math.min(R - 10, Math.max(28, pred.nextSpeed * PX));
+        if (Math.abs(pred.delta) > 0.004 || angDiff(nextAng, pred.velAng) > 0.01) {
+          drawDashArrow(nextAng, nextLen, "#3ecfbf");
+          tag("下一帧 " + pred.nextSpeed.toFixed(2), cx + Math.cos(nextAng) * (nextLen + 36) - Math.sin(nextAng) * 52, cy + Math.sin(nextAng) * (nextLen + 36) + Math.cos(nextAng) * 52, "#3ecfbf");
+        }
+
+        if (pred.add > 0.001) {
+          const tipx = cx + Math.cos(pred.velAng) * velLen;
+          const tipy = cy + Math.sin(pred.velAng) * velLen;
+          const addLen = Math.max(18, pred.add * PX);
+          drawArrow(ctx, tipx, tipy, wish, addLen, pred.zone.id === "brake" ? "#ff6b6b" : "#9ec5ff", 2.4);
+          tag((pred.zone.id === "brake" ? "减速 " : "+") + pred.add.toFixed(2), tipx + Math.cos(wish) * (addLen + 28) + Math.sin(wish) * 18, tipy + Math.sin(wish) * (addLen + 28) - Math.cos(wish) * 18, pred.zone.id === "brake" ? "#ff6b6b" : "#9ec5ff");
+        }
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, TAU);
+        ctx.fillStyle = "#e8eef4";
+        ctx.fill();
+
+        const nextText = pred.nextSpeed.toFixed(2) + " m/s · " + clockHalf(nextAng);
+        const deltaText = (pred.delta > 0.004 ? "+" : "") + pred.delta.toFixed(2) + " m/s";
+        applyZoneBadge(document.getElementById("aim-zone"), pred.zone);
+        document.getElementById("aim-zone-stat").dataset.zone = pred.zone.id;
+        document.getElementById("aim-frame").textContent = String(history.length - 1);
+        document.getElementById("aim-wish").textContent = clockHalf(wish);
+        document.getElementById("aim-theta").textContent = pred.theta.toFixed(2) + "°";
+        document.getElementById("aim-proj").textContent = shown(pred.proj).toFixed(2) + " / " + pred.cap.toFixed(2) + " m/s";
+        document.getElementById("aim-room").textContent = (pred.zone.id === "brake" ? "0.00" : pred.room.toFixed(2)) + " m/s";
+        document.getElementById("aim-delta").textContent = deltaText;
+        document.getElementById("aim-next-speed").textContent = nextText;
+        document.getElementById("aim-best").textContent = bestDeg.toFixed(2) + "°";
+        document.getElementById("aim-map").textContent = "方向输入 " + clockHalf(wish) + " · 当前速度朝 " + clockHalf(pred.velAng) + " · " + pred.speed.toFixed(2) + " m/s · 下一帧 " + nextText;
+        document.getElementById("aim-explain").textContent = explain(pred) + " 当前速度下，夹角 " + bestDeg.toFixed(2) + "° 时这一帧加速最快。";
+        document.getElementById("aim-prev").disabled = history.length <= 1;
+        syncSpeedInput(pred.speed);
+      }
+
+      function pointWish(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * canvas.width / rect.width;
+        const y = (e.clientY - rect.top) * canvas.height / rect.height;
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2 + 4;
+        if (Math.hypot(x - cx, y - cy) < 8) return;
+        wish = Math.atan2(y - cy, x - cx);
+        draw();
+      }
+
+      function nextFrame() {
+        const pred = predict();
+        history.push({ vx: pred.nx, vy: pred.ny });
+        draw();
+      }
+
+      function prevFrame() {
+        if (history.length <= 1) return;
+        history.pop();
+        draw();
+      }
+
+      function reset() {
+        history = [{ vx: 0, vy: -2 }];
+        wish = 0;
+        document.getElementById("aim-speed-input").value = "2.00";
+        document.getElementById("aim-speed-u").value = "80.00";
+        draw();
+      }
+
+      canvas.addEventListener("pointermove", pointWish);
+      canvas.addEventListener("pointerdown", (e) => {
+        canvas.focus();
+        pointWish(e);
+      });
+      canvas.addEventListener("pointerenter", () => { hot = true; });
+      canvas.addEventListener("pointerleave", () => { hot = false; });
+      document.getElementById("aim-next").addEventListener("click", nextFrame);
+      document.getElementById("aim-prev").addEventListener("click", prevFrame);
+      document.getElementById("aim-reset").addEventListener("click", reset);
+      document.getElementById("aim-speed-input").addEventListener("input", (e) => {
+        if (e.target.value === "") return;
+        setCurrentSpeed(e.target.value);
+      });
+      document.getElementById("aim-speed-input").addEventListener("change", (e) => {
+        setCurrentSpeed(e.target.value === "" ? 0 : e.target.value);
+        e.target.value = Math.hypot(state().vx, state().vy).toFixed(2);
+      });
+      document.getElementById("aim-speed-u").addEventListener("input", (e) => {
+        if (e.target.value === "") return;
+        setCurrentSpeed(Number(e.target.value) / U_PER_MS);
+      });
+      document.getElementById("aim-speed-u").addEventListener("change", (e) => {
+        setCurrentSpeed(e.target.value === "" ? 0 : Number(e.target.value) / U_PER_MS);
+        e.target.value = (Math.hypot(state().vx, state().vy) * U_PER_MS).toFixed(2);
+      });
+      document.getElementById("aim-speed-input").addEventListener("blur", () => {
+        syncSpeedInput(Math.hypot(state().vx, state().vy));
+      });
+      document.getElementById("aim-speed-u").addEventListener("blur", () => {
+        syncSpeedInput(Math.hypot(state().vx, state().vy));
+      });
+
+      window.addEventListener("keydown", (e) => {
+        const key = e.key.toLowerCase();
+        if (key !== "a" && key !== "d" && key !== "r") return;
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+        const board = document.getElementById("board-demo");
+        if (!board.classList.contains("is-on")) return;
+        if (!hot && document.activeElement !== canvas) return;
+        e.preventDefault();
+        if (key === "d") nextFrame();
+        else if (key === "a") prevFrame();
+        else reset();
+      });
+
+      reset();
+    })();
+
+    // ——— perfect angle playback ———
+    (function initPerfect() {
+      const canvas = document.getElementById("cv-perfect");
+      const ctx = canvas.getContext("2d");
+      const slider = document.getElementById("perfect-progress");
+      const playBtn = document.getElementById("perfect-play");
+      const loopBox = document.getElementById("perfect-loop");
+      const rateBox = document.getElementById("perfect-rate");
+      const NORTH = -Math.PI / 2;
+      const STEP = 0.5;
+      const DURATION = 10;
+      const FRAMES = 100;
+      const DT = DURATION / FRAMES;
+      const PX = 30;
+      let side = 1;
+      let frames = [];
+      let time = 0;
+      let playing = true;
+      let dragging = false;
+      let resumeAfterDrag = false;
+      let lastNow = 0;
+      let rate = 1;
+
+      function capFor(speed) {
+        return speed > 17.5 ? 1.25 : 2;
+      }
+
+      function bestAngleDeg(speed, cap) {
+        if (speed <= cap - STEP + 1e-9) return 0;
+        return deg(Math.acos(clamp((cap - STEP) / speed, -1, 1)));
+      }
+
+      function clockHalf(ang) {
+        const cw = deg(normAngle(ang - NORTH));
+        const step = ((Math.round(cw / 15) % 24) + 24) % 24;
+        const hour = Math.floor(step / 2);
+        const h = hour === 0 ? 12 : hour;
+        return step % 2 === 0 ? h + " 点" : h + " 点半";
+      }
+
+      function tag(text, x, y, color) {
+        ctx.font = "600 12px 'IBM Plex Sans', sans-serif";
+        const tw = ctx.measureText(text).width;
+        const bw = tw + 10, bh = 18;
+        const lx = clamp(x, bw / 2 + 4, canvas.width - bw / 2 - 4);
+        const ly = clamp(y, bh / 2 + 4, canvas.height - bh / 2 - 4);
+        ctx.fillStyle = "rgba(8, 12, 16, 0.92)";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, 3);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, lx, ly);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+      }
+
+      function build() {
+        const out = [];
+        let vx = 0, vy = -2, px = 0, py = 0, turn = 0;
+        let prevAng = Math.atan2(vy, vx);
+        for (let i = 0; i <= FRAMES; i++) {
+          const speed = Math.hypot(vx, vy);
+          const cap = capFor(speed);
+          const velAng = Math.atan2(vy, vx);
+          if (i > 0) {
+            let d = velAng - prevAng;
+            while (d > Math.PI) d -= TAU;
+            while (d < -Math.PI) d += TAU;
+            turn += d;
+          }
+          prevAng = velAng;
+          const bestDeg = bestAngleDeg(speed, cap);
+          const wish = velAng + rad(bestDeg) * side;
+          const yaw = wish - side * Math.PI / 2;
+          const mouse = out.length ? out[out.length - 1].mouse + normAngle(yaw - out[out.length - 1].yaw) : 0;
+          const proj = vx * Math.cos(wish) + vy * Math.sin(wish);
+          const room = Math.max(0, cap - proj);
+          let add = 0;
+          if (i < FRAMES && proj < cap - 1e-9) add = Math.min(STEP, room);
+          const nx = vx + Math.cos(wish) * add;
+          const ny = vy + Math.sin(wish) * add;
+          out.push({
+            vx, vy, px, py, speed, cap, velAng, wish, yaw, mouse, bestDeg, proj, add, turn,
+            nextSpeed: Math.hypot(nx, ny),
+          });
+          if (i < FRAMES) {
+            vx = nx;
+            vy = ny;
+            px += vx * DT;
+            py += vy * DT;
+          }
+        }
+        frames = out;
+      }
+
+      function frameAt(t) {
+        const raw = clamp(t, 0, DURATION) / DURATION * FRAMES;
+        const i = Math.min(FRAMES, Math.floor(raw + 1e-6));
+        const frac = i >= FRAMES ? 0 : raw - i;
+        return { i, frac, cur: frames[i], next: frames[Math.min(FRAMES, i + 1)] };
+      }
+
+      function lerpAngle(a, b, t) {
+        return a + normAngle(b - a) * t;
+      }
+
+      function narrowView() {
+        return canvas.clientWidth > 0 && canvas.clientWidth < 640;
+      }
+
+      function fitCanvas() {
+        const narrow = narrowView();
+        const w = narrow ? 420 : 920;
+        const h = narrow ? 880 : 500;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        return narrow;
+      }
+
+      function drawDial(sample, narrow) {
+        const cur = sample.cur;
+        const cx = narrow ? 210 : 228;
+        const cy = narrow ? 210 : 232;
+        const R = narrow ? 112 : 128;
+        ctx.strokeStyle = "rgba(180,200,220,0.28)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.stroke();
+        for (let i = 0; i < 12; i++) {
+          const a = NORTH + rad(i * 30);
+          const major = i % 3 === 0;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * (R - (major ? 11 : 6)), cy + Math.sin(a) * (R - (major ? 11 : 6)));
+          ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+          ctx.stroke();
+          ctx.fillStyle = major ? "#c5d0da" : "#7d8b99";
+          ctx.font = (major ? "700 13px" : "600 11px") + " 'IBM Plex Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(i === 0 ? 12 : i), cx + Math.cos(a) * (R + 32), cy + Math.sin(a) * (R + 32));
+        }
+
+        const velAng = lerpAngle(cur.velAng, sample.next.velAng, sample.frac);
+        const wish = lerpAngle(cur.wish, sample.next.wish, sample.frac);
+        const speed = cur.speed + (sample.next.speed - cur.speed) * sample.frac;
+        const perfectKey = side > 0 ? "D" : "A";
+        const perfectYaw = wish - side * Math.PI / 2;
+        drawWasdMarks(ctx, cx, cy, R + 15, perfectYaw, perfectKey);
+        const bestDeg = cur.bestDeg;
+        const rayLen = 156;
+        ctx.save();
+        ctx.setLineDash([7, 6]);
+        ctx.lineWidth = 1.5;
+        [-1, 1].forEach((s) => {
+          if (bestDeg < 0.05 && s < 0) return;
+          const ang = velAng + rad(bestDeg) * s;
+          ctx.strokeStyle = s === side ? "#f0d27a" : "rgba(240, 210, 122, 0.35)";
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(ang) * rayLen, cy + Math.sin(ang) * rayLen);
+          ctx.stroke();
+        });
+        ctx.restore();
+        const labelAng = velAng - rad(bestDeg < 0.05 ? 32 : bestDeg + 18) * side;
+        const labelR = narrow ? 92 : 108;
+        tag("最快加速 " + bestDeg.toFixed(2) + "°", cx + Math.cos(labelAng) * labelR, cy + Math.sin(labelAng) * labelR, "#f0d27a");
+
+        const delta = normAngle(wish - velAng);
+        if (Math.abs(delta) > 0.02) {
+          ctx.strokeStyle = "rgba(232,238,244,0.7)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 40, velAng, velAng + delta, delta < 0);
+          ctx.stroke();
+        }
+
+        drawArrow(ctx, cx, cy, wish, 100, "#7eb8ff", 2);
+        tag("方向输入 " + clockHalf(cur.wish), cx + Math.cos(wish) * (R + (narrow ? 48 : 56)), cy + Math.sin(wish) * (R + (narrow ? 48 : 56)), "#7eb8ff");
+
+        const velLen = Math.min(R - 18, Math.max(26, speed * PX));
+        drawArrow(ctx, cx, cy, velAng, velLen, "#f0a030", 3.2);
+        const sideOff = velAng - Math.PI / 2 * side;
+        tag("速度 " + cur.speed.toFixed(2), cx + Math.cos(velAng) * (velLen * 0.62) + Math.cos(sideOff) * 28, cy + Math.sin(velAng) * (velLen * 0.62) + Math.sin(sideOff) * 28, "#f0a030");
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, TAU);
+        ctx.fillStyle = "#e8eef4";
+        ctx.fill();
+
+        drawWasdPad(ctx, narrow ? 58 : 64, narrow ? 442 : canvas.height - 48, perfectKey);
+        const yawNow = cur.wish - side * Math.PI / 2;
+        const yawNext = sample.next.wish - side * Math.PI / 2;
+        const yawPrev = frames[Math.max(0, sample.i - 1)].wish - side * Math.PI / 2;
+        const yawDelta = sample.i >= FRAMES ? normAngle(yawNow - yawPrev) : normAngle(yawNext - yawNow);
+        drawMouseTrail(
+          ctx,
+          narrow ? { x: 112, y: 420, w: 292, h: 44 } : { x: 118, y: 430, w: 332, h: 44 },
+          frames,
+          sample,
+          yawDelta
+        );
+
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "600 13px 'IBM Plex Sans', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("方向输入表盘", 24, 28);
+      }
+
+      function pathPoint(sample) {
+        const a = sample.cur;
+        const b = sample.next;
+        return {
+          x: a.px + (b.px - a.px) * sample.frac,
+          y: a.py + (b.py - a.py) * sample.frac,
+          velAng: lerpAngle(a.velAng, b.velAng, sample.frac),
+          wish: lerpAngle(a.wish, b.wish, sample.frac),
+          speed: a.speed + (b.speed - a.speed) * sample.frac,
+        };
+      }
+
+      function drawPath(sample, narrow) {
+        const left = narrow ? 24 : 470;
+        const top = narrow ? 508 : 48;
+        const right = narrow ? 396 : 896;
+        const bottom = narrow ? 856 : 470;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        frames.forEach((f) => {
+          minX = Math.min(minX, f.px);
+          maxX = Math.max(maxX, f.px);
+          minY = Math.min(minY, f.py);
+          maxY = Math.max(maxY, f.py);
+        });
+        const pad = 36;
+        const spanX = Math.max(1, maxX - minX);
+        const spanY = Math.max(1, maxY - minY);
+        const scale = Math.min((right - left - pad * 2) / spanX, (bottom - top - pad * 2) / spanY);
+        const ox = (left + right) / 2 - ((minX + maxX) / 2) * scale;
+        const oy = (top + bottom) / 2 - ((minY + maxY) / 2) * scale;
+        const map = (x, y) => ({ x: ox + x * scale, y: oy + y * scale });
+
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "600 13px 'IBM Plex Sans', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("飞行轨迹", left, narrow ? 496 : 28);
+
+        ctx.strokeStyle = "rgba(62, 207, 191, 0.28)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        frames.forEach((f, idx) => {
+          const p = map(f.px, f.py);
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+
+        const shown = pathPoint(sample);
+        ctx.strokeStyle = "#3ecfbf";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= sample.i; i++) {
+          const p = map(frames[i].px, frames[i].py);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        const here = map(shown.x, shown.y);
+        ctx.lineTo(here.x, here.y);
+        ctx.stroke();
+
+        const start = map(frames[0].px, frames[0].py);
+        ctx.fillStyle = "#8a9aab";
+        ctx.beginPath();
+        ctx.arc(start.x, start.y, 3.5, 0, TAU);
+        ctx.fill();
+        tag("起点", start.x - 26, start.y + 18, "#8a9aab");
+
+        const velLen = Math.max(22, Math.min(54, shown.speed * 4.2));
+        drawArrow(ctx, here.x, here.y, shown.velAng, velLen, "#f0a030", 2.6);
+        drawArrow(ctx, here.x, here.y, shown.wish, 36, "#7eb8ff", 2);
+        ctx.beginPath();
+        ctx.arc(here.x, here.y, 4.5, 0, TAU);
+        ctx.fillStyle = "#e8eef4";
+        ctx.fill();
+        tag("速度", here.x + Math.cos(shown.velAng) * (velLen + 8) - Math.sin(shown.velAng) * 28, here.y + Math.sin(shown.velAng) * (velLen + 8) + Math.cos(shown.velAng) * 28, "#f0a030");
+        tag("方向输入", here.x + Math.cos(shown.wish) * 52 + Math.sin(shown.wish) * 22, here.y + Math.sin(shown.wish) * 52 - Math.cos(shown.wish) * 22, "#7eb8ff");
+      }
+
+      function syncReadout(sample) {
+        const cur = sample.cur;
+        const ended = sample.i >= FRAMES;
+        document.getElementById("perfect-time").textContent = time.toFixed(2) + " / 10.00 s";
+        document.getElementById("perfect-clock").textContent = time.toFixed(2) + " s";
+        document.getElementById("perfect-frame").textContent = sample.i + " / 100";
+        document.getElementById("perfect-speed").textContent = cur.speed.toFixed(2) + " m/s";
+        document.getElementById("perfect-best").textContent = cur.bestDeg.toFixed(2) + "°";
+        document.getElementById("perfect-theta").textContent = cur.bestDeg.toFixed(2) + "°";
+        document.getElementById("perfect-proj").textContent = cur.proj.toFixed(2) + " / " + cur.cap.toFixed(2) + " m/s";
+        document.getElementById("perfect-add").textContent = cur.add.toFixed(2) + " m/s";
+        document.getElementById("perfect-next").textContent = ended ? cur.speed.toFixed(2) + " m/s" : cur.nextSpeed.toFixed(2) + " m/s";
+        document.getElementById("perfect-turn").textContent = Math.abs(deg(cur.turn)).toFixed(2) + "°";
+        document.getElementById("perfect-map").textContent = ended
+          ? "10.00 秒结束 · 速度 " + cur.speed.toFixed(2) + " m/s · 最快加速角 " + cur.bestDeg.toFixed(2) + "°"
+          : "教学帧 " + sample.i + " · 速度 " + cur.speed.toFixed(2) + " m/s · 方向输入贴在最快加速角 " + cur.bestDeg.toFixed(2) + "°";
+        document.getElementById("perfect-explain").textContent = ended
+          ? "这段演示走完 100 个教学帧。方向输入一直贴在最快加速角上，每一帧都补满 0.50 m/s。"
+          : "方向输入和黄色虚线重合。这个方向的投影停在 " + cur.proj.toFixed(2) + " m/s，离上限还差 " + cur.add.toFixed(2) + " m/s，所以这一帧补满 " + cur.add.toFixed(2) + " m/s。";
+        if (!dragging) slider.value = String(Math.round(time / DURATION * 1000));
+        playBtn.textContent = playing ? "暂停" : "播放";
+      }
+
+      function draw() {
+        const sample = frameAt(time);
+        const narrow = fitCanvas();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0a1016";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawDial(sample, narrow);
+        drawPath(sample, narrow);
+        syncReadout(sample);
+      }
+
+      function setSide(next) {
+        side = next;
+        document.querySelectorAll("#perfect-sides .btn").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.side) === side);
+        });
+        build();
+        time = 0;
+        draw();
+      }
+
+      function tick(now) {
+        const boardOn = document.getElementById("board-demo").classList.contains("is-on");
+        if (!lastNow) lastNow = now;
+        const dt = Math.min(0.05, (now - lastNow) / 1000);
+        lastNow = now;
+        if (boardOn && !document.hidden) {
+          if (playing && !dragging) {
+            time += dt * rate;
+            if (time >= DURATION) {
+              if (loopBox.checked) time = time % DURATION;
+              else {
+                time = DURATION;
+                playing = false;
+              }
+            }
+          }
+          draw();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      playBtn.addEventListener("click", () => {
+        if (!playing && time >= DURATION) time = 0;
+        playing = !playing;
+        draw();
+      });
+      rateBox.addEventListener("change", () => {
+        rate = Number(rateBox.value) || 1;
+      });
+      document.getElementById("perfect-restart").addEventListener("click", () => {
+        time = 0;
+        playing = true;
+        draw();
+      });
+      slider.addEventListener("pointerdown", () => {
+        dragging = true;
+        resumeAfterDrag = playing;
+        playing = false;
+      });
+      slider.addEventListener("input", () => {
+        time = Number(slider.value) / 1000 * DURATION;
+        draw();
+      });
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        if (resumeAfterDrag && time < DURATION) playing = true;
+        draw();
+      }
+      slider.addEventListener("pointerup", endDrag);
+      slider.addEventListener("pointercancel", endDrag);
+      window.addEventListener("pointerup", endDrag);
+      loopBox.addEventListener("change", () => {
+        if (loopBox.checked && time >= DURATION) {
+          time = 0;
+          playing = true;
+        }
+        draw();
+      });
+      document.querySelectorAll("#perfect-sides .btn").forEach((btn) => {
+        btn.addEventListener("click", () => setSide(Number(btn.dataset.side)));
+      });
+
+      build();
+      draw();
+      window.addEventListener("resize", draw);
+      requestAnimationFrame(tick);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    })();
+
+    // ——— three reversals playback ———
+    (function initTurns() {
+      const canvas = document.getElementById("cv-turns");
+      const ctx = canvas.getContext("2d");
+      const slider = document.getElementById("turns-progress");
+      const playBtn = document.getElementById("turns-play");
+      const loopBox = document.getElementById("turns-loop");
+      const rateBox = document.getElementById("turns-rate");
+      const NORTH = -Math.PI / 2;
+      const STEP = 0.5;
+      const DURATION = 10;
+      const FRAMES = 100;
+      const DT = DURATION / FRAMES;
+      const PX = 30;
+      const TURN_AT = { 20: -1, 45: 1, 70: -1 };
+      let frames = [];
+      let time = 0;
+      let playing = true;
+      let dragging = false;
+      let resumeAfterDrag = false;
+      let lastNow = 0;
+      let rate = 1;
+
+      function capFor(speed) {
+        return speed > 17.5 ? 1.25 : 2;
+      }
+
+      function bestAngleDeg(speed, cap) {
+        if (speed <= cap - STEP + 1e-9) return 0;
+        return deg(Math.acos(clamp((cap - STEP) / speed, -1, 1)));
+      }
+
+      function clockHalf(ang) {
+        const cw = deg(normAngle(ang - NORTH));
+        const step = ((Math.round(cw / 15) % 24) + 24) % 24;
+        const hour = Math.floor(step / 2);
+        const h = hour === 0 ? 12 : hour;
+        return step % 2 === 0 ? h + " 点" : h + " 点半";
+      }
+
+      function tag(text, x, y, color) {
+        ctx.font = "600 12px 'IBM Plex Sans', sans-serif";
+        const tw = ctx.measureText(text).width;
+        const bw = tw + 10, bh = 18;
+        const lx = clamp(x, bw / 2 + 4, canvas.width - bw / 2 - 4);
+        const ly = clamp(y, bh / 2 + 4, canvas.height - bh / 2 - 4);
+        ctx.fillStyle = "rgba(8, 12, 16, 0.92)";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(lx - bw / 2, ly - bh / 2, bw, bh, 3);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, lx, ly);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+      }
+
+      function turnCount(frame) {
+        return [20, 45, 70].filter((at) => frame >= at).length;
+      }
+
+      function phaseOf(frame, side, turning) {
+        if (frame >= FRAMES) return "结束";
+        const n = turnCount(frame);
+        if (turning && n > 0) return "第 " + n + " 次转向";
+        return side > 0 ? "向右" : "向左";
+      }
+
+      function build() {
+        const out = [];
+        let vx = 0, vy = -2, px = 0, py = 0;
+        let side = 1;
+        let yaw = null;
+        let turning = false;
+        for (let i = 0; i <= FRAMES; i++) {
+          const speed = Math.hypot(vx, vy);
+          const cap = capFor(speed);
+          const velAng = Math.atan2(vy, vx);
+          const bestDeg = bestAngleDeg(speed, cap);
+          if (yaw === null) {
+            const wish0 = velAng + side * rad(bestDeg);
+            yaw = wish0 - side * Math.PI / 2;
+          }
+          let wish;
+          if (TURN_AT[i]) {
+            side = TURN_AT[i];
+            turning = true;
+            wish = yaw + side * Math.PI / 2;
+          } else if (turning) {
+            wish = yaw + side * Math.PI / 2;
+            const signed = deg(normAngle(wish - velAng));
+            if (signed * side > 0 && Math.abs(signed) <= bestDeg + 0.05) {
+              turning = false;
+              wish = velAng + side * rad(bestDeg);
+              yaw = wish - side * Math.PI / 2;
+            }
+          } else {
+            wish = velAng + side * rad(bestDeg);
+            yaw = wish - side * Math.PI / 2;
+          }
+          const mouse = out.length ? out[out.length - 1].mouse + normAngle(yaw - out[out.length - 1].yaw) : 0;
+          const proj = vx * Math.cos(wish) + vy * Math.sin(wish);
+          const theta = speed < 1e-6 ? 0 : deg(angDiff(wish, velAng));
+          const room = Math.max(0, cap - proj);
+          let add = 0;
+          let zone = { id: "lock", label: "锁死", cls: "zone-lock" };
+          if (i < FRAMES && proj < cap - 1e-9) {
+            add = Math.min(STEP, room);
+            zone = proj < -1e-6
+              ? { id: "brake", label: "减速", cls: "zone-brake" }
+              : { id: "accel", label: "加速", cls: "zone-accel" };
+          } else if (i >= FRAMES) {
+            zone = { id: "lock", label: "结束", cls: "zone-lock" };
+          }
+          const nx = vx + Math.cos(wish) * add;
+          const ny = vy + Math.sin(wish) * add;
+          out.push({
+            vx, vy, px, py, speed, cap, velAng, yaw, mouse, wish, side, bestDeg, proj, theta, add, zone,
+            turning, nextSpeed: Math.hypot(nx, ny),
+            key: side > 0 ? "D" : "A",
+            phase: phaseOf(i, side, turning),
+            turns: turnCount(i),
+          });
+          if (i < FRAMES) {
+            vx = nx;
+            vy = ny;
+            px += vx * DT;
+            py += vy * DT;
+          }
+        }
+        frames = out;
+      }
+
+      function frameAt(t) {
+        const raw = clamp(t, 0, DURATION) / DURATION * FRAMES;
+        const i = Math.min(FRAMES, Math.floor(raw + 1e-6));
+        const frac = i >= FRAMES ? 0 : raw - i;
+        return { i, frac, cur: frames[i], next: frames[Math.min(FRAMES, i + 1)] };
+      }
+
+      function lerpAngle(a, b, t) {
+        return a + normAngle(b - a) * t;
+      }
+
+      function narrowView() {
+        return canvas.clientWidth > 0 && canvas.clientWidth < 640;
+      }
+
+      function fitCanvas() {
+        const narrow = narrowView();
+        const w = narrow ? 420 : 920;
+        const h = narrow ? 880 : 500;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        return narrow;
+      }
+
+      function drawDial(sample, narrow) {
+        const cur = sample.cur;
+        const cx = narrow ? 210 : 228;
+        const cy = narrow ? 210 : 232;
+        const R = narrow ? 112 : 128;
+        ctx.strokeStyle = "rgba(180,200,220,0.28)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.stroke();
+        for (let i = 0; i < 12; i++) {
+          const a = NORTH + rad(i * 30);
+          const major = i % 3 === 0;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * (R - (major ? 11 : 6)), cy + Math.sin(a) * (R - (major ? 11 : 6)));
+          ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+          ctx.stroke();
+          ctx.fillStyle = major ? "#c5d0da" : "#7d8b99";
+          ctx.font = (major ? "700 13px" : "600 11px") + " 'IBM Plex Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(i === 0 ? 12 : i), cx + Math.cos(a) * (R + 32), cy + Math.sin(a) * (R + 32));
+        }
+
+        const velAng = lerpAngle(cur.velAng, sample.next.velAng, sample.frac);
+        const wish = lerpAngle(cur.wish, sample.next.wish, sample.frac);
+        const yaw = lerpAngle(cur.yaw, sample.next.yaw, sample.frac);
+        const speed = cur.speed + (sample.next.speed - cur.speed) * sample.frac;
+        drawWasdMarks(ctx, cx, cy, R + 15, yaw, cur.key);
+        ctx.save();
+        ctx.setLineDash([7, 6]);
+        ctx.strokeStyle = "#f0d27a";
+        ctx.lineWidth = 1.6;
+        [-1, 1].forEach((s) => {
+          if (cur.bestDeg < 0.05 && s < 0) return;
+          const ang = velAng + rad(cur.bestDeg) * s;
+          ctx.globalAlpha = s === cur.side ? 1 : 0.35;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(ang) * (narrow ? 140 : 156), cy + Math.sin(ang) * (narrow ? 140 : 156));
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        const delta = normAngle(wish - velAng);
+        if (Math.abs(delta) > 0.02) {
+          ctx.strokeStyle = cur.zone.id === "brake" ? "rgba(255,107,107,0.85)" : "rgba(232,238,244,0.7)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 40, velAng, velAng + delta, delta < 0);
+          ctx.stroke();
+        }
+
+        drawArrow(ctx, cx, cy, yaw, 68, "#3ecfbf", 2);
+        tag("镜头 " + clockHalf(cur.yaw), cx + Math.cos(yaw) * 86, cy + Math.sin(yaw) * 86, "#3ecfbf");
+        drawArrow(ctx, cx, cy, wish, 100, "#7eb8ff", 2);
+        tag("方向输入 " + clockHalf(cur.wish), cx + Math.cos(wish) * (R + (narrow ? 48 : 56)), cy + Math.sin(wish) * (R + (narrow ? 48 : 56)), "#7eb8ff");
+
+        const velLen = Math.min(R - 22, Math.max(26, speed * PX));
+        drawArrow(ctx, cx, cy, velAng, velLen, "#f0a030", 3.2);
+        tag("速度 " + cur.speed.toFixed(2), cx + Math.cos(velAng) * (velLen * 0.55) - Math.sin(velAng) * 26, cy + Math.sin(velAng) * (velLen * 0.55) + Math.cos(velAng) * 26, "#f0a030");
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, TAU);
+        ctx.fillStyle = "#e8eef4";
+        ctx.fill();
+
+        drawWasdPad(ctx, narrow ? 58 : 64, narrow ? 442 : canvas.height - 48, cur.key);
+        const yawPrev = frames[Math.max(0, sample.i - 1)].yaw;
+        const yawDelta = sample.i >= FRAMES ? normAngle(cur.yaw - yawPrev) : normAngle(sample.next.yaw - cur.yaw);
+        drawMouseTrail(
+          ctx,
+          narrow ? { x: 112, y: 420, w: 292, h: 44 } : { x: 118, y: 430, w: 332, h: 44 },
+          frames,
+          sample,
+          yawDelta
+        );
+
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "600 13px 'IBM Plex Sans', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("方向输入表盘 · 按住 " + cur.key, 24, 28);
+      }
+
+      function pathPoint(sample) {
+        const a = sample.cur;
+        const b = sample.next;
+        return {
+          x: a.px + (b.px - a.px) * sample.frac,
+          y: a.py + (b.py - a.py) * sample.frac,
+          velAng: lerpAngle(a.velAng, b.velAng, sample.frac),
+          wish: lerpAngle(a.wish, b.wish, sample.frac),
+          speed: a.speed + (b.speed - a.speed) * sample.frac,
+        };
+      }
+
+      function drawPath(sample, narrow) {
+        const left = narrow ? 24 : 470;
+        const top = narrow ? 508 : 48;
+        const right = narrow ? 396 : 896;
+        const bottom = narrow ? 856 : 470;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        frames.forEach((f) => {
+          minX = Math.min(minX, f.px);
+          maxX = Math.max(maxX, f.px);
+          minY = Math.min(minY, f.py);
+          maxY = Math.max(maxY, f.py);
+        });
+        const pad = 36;
+        const scale = Math.min((right - left - pad * 2) / Math.max(1, maxX - minX), (bottom - top - pad * 2) / Math.max(1, maxY - minY));
+        const ox = (left + right) / 2 - ((minX + maxX) / 2) * scale;
+        const oy = (top + bottom) / 2 - ((minY + maxY) / 2) * scale;
+        const map = (x, y) => ({ x: ox + x * scale, y: oy + y * scale });
+
+        ctx.fillStyle = "#8a9aab";
+        ctx.font = "600 13px 'IBM Plex Sans', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("飞行轨迹", left, narrow ? 496 : 28);
+
+        ctx.strokeStyle = "rgba(62, 207, 191, 0.28)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        frames.forEach((f, idx) => {
+          const p = map(f.px, f.py);
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+
+        ctx.strokeStyle = "#3ecfbf";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= sample.i; i++) {
+          const p = map(frames[i].px, frames[i].py);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        const shown = pathPoint(sample);
+        const here = map(shown.x, shown.y);
+        ctx.lineTo(here.x, here.y);
+        ctx.stroke();
+
+        [[20, "1"], [45, "2"], [70, "3"]].forEach(([idx, label]) => {
+          const p = map(frames[idx].px, frames[idx].py);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 8, 0, TAU);
+          ctx.fillStyle = sample.i >= idx ? "#f0a030" : "rgba(240,160,48,0.35)";
+          ctx.fill();
+          ctx.fillStyle = "#1a1208";
+          ctx.font = "700 11px 'IBM Plex Sans', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(label, p.x, p.y + 0.5);
+        });
+
+        const start = map(frames[0].px, frames[0].py);
+        tag("起点", start.x - 26, start.y + 18, "#8a9aab");
+        const velLen = Math.max(22, Math.min(54, shown.speed * 4.2));
+        drawArrow(ctx, here.x, here.y, shown.velAng, velLen, "#f0a030", 2.6);
+        drawArrow(ctx, here.x, here.y, shown.wish, 34, "#7eb8ff", 2);
+        ctx.beginPath();
+        ctx.arc(here.x, here.y, 4.5, 0, TAU);
+        ctx.fillStyle = "#e8eef4";
+        ctx.fill();
+      }
+
+      function explain(cur) {
+        if (cur.phase === "结束") return "三次转向走完。每次换键后，方向输入先越过 90° 减速，再回到新一侧的最快加速角。";
+        if (cur.zone.id === "brake") {
+          return "第 " + cur.turns + " 次转向刚换到 " + cur.key + "。方向输入夹角 " + cur.theta.toFixed(2) + "°，已经大于 90°，这一帧减速。镜头先停住，等速度摆过来。";
+        }
+        if (cur.turning) {
+          return "第 " + cur.turns + " 次转向还在等速度摆过来。镜头停住，方向输入夹角 " + cur.theta.toFixed(2) + "°，回到最快加速角后再沿新方向转。";
+        }
+        return "按住 " + cur.key + "，" + cur.phase + "。方向输入夹角 " + cur.theta.toFixed(2) + "°，这一帧补 " + cur.add.toFixed(2) + " m/s。";
+      }
+
+      function syncReadout(sample) {
+        const cur = sample.cur;
+        document.getElementById("turns-time").textContent = time.toFixed(2) + " / 10.00 s";
+        document.getElementById("turns-clock").textContent = time.toFixed(2) + " s";
+        document.getElementById("turns-frame").textContent = sample.i + " / 100";
+        document.getElementById("turns-speed").textContent = cur.speed.toFixed(2) + " m/s";
+        document.getElementById("turns-key").textContent = cur.key;
+        document.getElementById("turns-phase").textContent = cur.phase;
+        document.getElementById("turns-theta").textContent = cur.theta.toFixed(2) + "°";
+        document.getElementById("turns-proj").textContent = cur.proj.toFixed(2) + " / " + cur.cap.toFixed(2) + " m/s";
+        applyZoneBadge(document.getElementById("turns-zone"), cur.zone);
+        document.getElementById("turns-count").textContent = cur.turns + " / 3";
+        document.getElementById("turns-map").textContent = "教学帧 " + sample.i + " · 按住 " + cur.key + " · " + cur.phase + " · 速度 " + cur.speed.toFixed(2) + " m/s · 夹角 " + cur.theta.toFixed(2) + "°";
+        document.getElementById("turns-explain").textContent = explain(cur);
+        if (!dragging) slider.value = String(Math.round(time / DURATION * 1000));
+        playBtn.textContent = playing ? "暂停" : "播放";
+      }
+
+      function draw() {
+        const sample = frameAt(time);
+        const narrow = fitCanvas();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0a1016";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawDial(sample, narrow);
+        drawPath(sample, narrow);
+        syncReadout(sample);
+      }
+
+      function tick(now) {
+        const boardOn = document.getElementById("board-demo").classList.contains("is-on");
+        if (!lastNow) lastNow = now;
+        const dt = Math.min(0.05, (now - lastNow) / 1000);
+        lastNow = now;
+        if (boardOn && !document.hidden) {
+          if (playing && !dragging) {
+            time += dt * rate;
+            if (time >= DURATION) {
+              if (loopBox.checked) time = time % DURATION;
+              else {
+                time = DURATION;
+                playing = false;
+              }
+            }
+          }
+          draw();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      playBtn.addEventListener("click", () => {
+        if (!playing && time >= DURATION) time = 0;
+        playing = !playing;
+        draw();
+      });
+      rateBox.addEventListener("change", () => {
+        rate = Number(rateBox.value) || 1;
+      });
+      document.getElementById("turns-restart").addEventListener("click", () => {
+        time = 0;
+        playing = true;
+        draw();
+      });
+      slider.addEventListener("pointerdown", () => {
+        dragging = true;
+        resumeAfterDrag = playing;
+        playing = false;
+      });
+      slider.addEventListener("input", () => {
+        time = Number(slider.value) / 1000 * DURATION;
+        draw();
+      });
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        if (resumeAfterDrag && time < DURATION) playing = true;
+        draw();
+      }
+      slider.addEventListener("pointerup", endDrag);
+      slider.addEventListener("pointercancel", endDrag);
+      window.addEventListener("pointerup", endDrag);
+      loopBox.addEventListener("change", () => {
+        if (loopBox.checked && time >= DURATION) {
+          time = 0;
+          playing = true;
+        }
+        draw();
+      });
+
+      build();
+      draw();
+      window.addEventListener("resize", draw);
+      requestAnimationFrame(tick);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    })();
+
 
     // ——— 3. Strafe sim ———
     (function initSim() {
@@ -1225,7 +2926,10 @@
       const runStateEl = document.getElementById("sim-run-state");
       const keys = { a: false, d: false, w: false, s: false };
       let yaw = -Math.PI / 2; // 世界朝向；画面上镜头永远朝「前」
+      let startSpeedMs = 10;
       let vx = 0, vy = -400; // 默认中高速：空中控制对方向影响更小
+      const startSpeedInput = document.getElementById("sim-start-speed");
+      const startUnitsInput = document.getElementById("sim-start-u");
       let px = 0, py = 0; // 世界坐标，角色始终画在屏幕中心
       let lastX = null;
       let lastZone = "lock";
@@ -1236,16 +2940,15 @@
       const AIR_ACCEL_LOW = 80;
       const AIR_ACCEL_HIGH = 50;
       const SPEED_THRESH = 700;
-      // 空中控制补速速率（相对 wishSpeed）：越低，速度矢量偏转越柔
-      const AIR_ACCEL_RATE = 1.1;
-      // 速度方向每秒最多偏转多少度（防止键+鼠叠加拧过头）
-      const MAX_VEL_TURN_DEG = 22;
+      const FRAME_ADD = 0.5 * U_PER_MS;
+      const frameInput = document.getElementById("sim-frame-ms");
+      let frameMs = 16.6;
+      let frameAcc = 0;
 
       /**
        * 鼠标灵敏度（弧度 / CSS 像素）：
-       * 光标从「浏览器窗口」最左移到最右，累计 clientX 位移 ≈ innerWidth → 正好转 1 圈。
-       * 注意：不要用 screen.width（通常比窗口大），否则按窗口滑会转不满；
-       * 也不要用画布宽度（更窄），否则同样滑动会转超过一圈。
+       * 锁定鼠标后，累计水平位移达到浏览器窗口宽度，正好转 1 圈。
+       * 指针锁定后光标不再停在屏幕边缘，可以一直转。
        */
       function yawTravelWidth() {
         return Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1920);
@@ -1268,14 +2971,39 @@
         const hint = overlay.querySelector(".sim-overlay-hint");
         if (!running) {
           kbd.textContent = everStarted ? "点击继续" : "点击开始";
-          hint.textContent = everStarted ? "点击中央区域继续" : "在此区域点击，鼠标已对准操作区";
+          hint.textContent = everStarted ? "点击继续，并重新锁定鼠标" : "点击开始后锁定鼠标，滑出窗口边缘也能继续转";
+          if (document.pointerLockElement === stage) document.exitPointerLock();
+        } else {
+          requestLookLock();
         }
         runStateEl.textContent = running ? "进行中" : (everStarted ? "已暂停" : "未开始");
       }
 
+      function applyStartVelocity() {
+        vx = 0;
+        vy = -startSpeedMs * U_PER_MS;
+      }
+
+      function syncStartInputs() {
+        if (document.activeElement !== startSpeedInput) startSpeedInput.value = startSpeedMs.toFixed(2);
+        if (document.activeElement !== startUnitsInput) startUnitsInput.value = (startSpeedMs * U_PER_MS).toFixed(2);
+        if (document.activeElement === startSpeedInput) startUnitsInput.value = (startSpeedMs * U_PER_MS).toFixed(2);
+        if (document.activeElement === startUnitsInput) startSpeedInput.value = startSpeedMs.toFixed(2);
+        document.getElementById("sim-start-convert").textContent = (startSpeedMs * U_PER_MS).toFixed(2) + " u/s = " + startSpeedMs.toFixed(2) + " m/s";
+      }
+
+      function setStartSpeed(raw) {
+        const speed = clamp(Number(raw), 0, 40);
+        if (!Number.isFinite(speed)) return;
+        startSpeedMs = speed;
+        syncStartInputs();
+        if (!running && !everStarted) applyStartVelocity();
+      }
+
       function reset() {
         yaw = -Math.PI / 2;
-        vx = 0; vy = -400;
+        applyStartVelocity();
+        frameAcc = 0;
         px = 0;
         py = 0;
         keys.a = keys.d = keys.w = keys.s = false;
@@ -1283,7 +3011,7 @@
         everStarted = false;
         setRunning(false);
         overlay.querySelector(".sim-overlay-kbd").textContent = "点击开始";
-        overlay.querySelector(".sim-overlay-hint").textContent = "在此区域点击，鼠标已对准操作区";
+        overlay.querySelector(".sim-overlay-hint").textContent = "点击开始后锁定鼠标，滑出窗口边缘也能继续转";
         runStateEl.textContent = "未开始";
         flashKey("k-r");
       }
@@ -1296,6 +3024,35 @@
       }
 
       document.getElementById("sim-reset").addEventListener("click", reset);
+      startSpeedInput.addEventListener("input", (e) => {
+        if (e.target.value === "") return;
+        setStartSpeed(e.target.value);
+      });
+      startSpeedInput.addEventListener("change", (e) => {
+        setStartSpeed(e.target.value === "" ? 0 : e.target.value);
+        startSpeedInput.value = startSpeedMs.toFixed(2);
+      });
+      startUnitsInput.addEventListener("input", (e) => {
+        if (e.target.value === "") return;
+        setStartSpeed(Number(e.target.value) / U_PER_MS);
+      });
+      startUnitsInput.addEventListener("change", (e) => {
+        setStartSpeed(e.target.value === "" ? 0 : Number(e.target.value) / U_PER_MS);
+        startUnitsInput.value = (startSpeedMs * U_PER_MS).toFixed(2);
+      });
+      startSpeedInput.addEventListener("blur", syncStartInputs);
+      startUnitsInput.addEventListener("blur", syncStartInputs);
+      frameInput.addEventListener("input", (e) => {
+        if (e.target.value === "") return;
+        setFrameMs(e.target.value);
+      });
+      frameInput.addEventListener("change", (e) => {
+        setFrameMs(e.target.value === "" ? 16.6 : e.target.value);
+        frameInput.value = frameMs.toFixed(1);
+      });
+      frameInput.addEventListener("blur", () => {
+        frameInput.value = frameMs.toFixed(1);
+      });
       document.getElementById("sim-boost").addEventListener("click", () => {
         if (!running) return;
         const sp = Math.hypot(vx, vy) || 1;
@@ -1306,6 +3063,7 @@
       window.addEventListener("keydown", (e) => {
         const practiceOn = document.getElementById("board-practice").classList.contains("is-on");
         if (!practiceOn) return;
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
 
         if (e.key === "r" || e.key === "R") {
           e.preventDefault();
@@ -1339,18 +3097,44 @@
       // 供板块切换时自动暂停
       window.__pauseSim = () => { if (running) setRunning(false); };
 
-      // 开始后直接监听鼠标移动转向；优先在操作区内跟手
+      // 开始后锁定鼠标，用 movementX 转向；光标到窗口边缘也不会停
       const stage = document.getElementById("sim-stage");
+      let lockFallback = false;
+
+      function requestLookLock() {
+        lockFallback = false;
+        if (!stage.requestPointerLock) {
+          lockFallback = true;
+          return;
+        }
+        const result = stage.requestPointerLock();
+        if (result && typeof result.catch === "function") {
+          result.catch(() => { lockFallback = true; });
+        }
+      }
+
+      document.addEventListener("pointerlockchange", () => {
+        const locked = document.pointerLockElement === stage;
+        if (!locked && running && !lockFallback) setRunning(false);
+      });
+      document.addEventListener("pointerlockerror", () => {
+        lockFallback = true;
+      });
+
       window.addEventListener("mousemove", (e) => {
         if (!running) {
           lastX = null;
           return;
         }
+        if (document.pointerLockElement === stage) {
+          yaw += e.movementX * yawSensPerPixel();
+          return;
+        }
+        if (!lockFallback) return;
         if (lastX == null) {
           lastX = e.clientX;
           return;
         }
-        // 用 clientX 差分：从窗口左滑到右时，累计 dx 正好 ≈ innerWidth
         const dx = e.clientX - lastX;
         lastX = e.clientX;
         yaw += dx * yawSensPerPixel();
@@ -1395,35 +3179,14 @@
        * - 「<80° 锁死」是高速现象：|v|cosθ ≥ 额度 时补不动；低速/静止时按方向键就能往该侧加速
        * - 静止按 A/D：相当于向镜头左/右加速平移（最高约到 80）
        */
-      function airAccelerate(wishX, wishY, wishSpeed, dt) {
-        const currentSpeed = vx * wishX + vy * wishY;
-        const addSpeed = wishSpeed - currentSpeed;
-        if (addSpeed <= 0) return 0;
-
-        const accelSpeed = Math.min(addSpeed, wishSpeed * AIR_ACCEL_RATE * dt);
-        const oldAng = Math.atan2(vy, vx);
-        const oldSp = Math.hypot(vx, vy);
-
-        vx += wishX * accelSpeed;
-        vy += wishY * accelSpeed;
-
-        // 高速时限制拧转；近静止不限制，否则低速平移手感发闷
-        if (oldSp > wishSpeed) {
-          const newSp = Math.hypot(vx, vy);
-          const newAng = Math.atan2(vy, vx);
-          const dAng = normAngle(newAng - oldAng);
-          const maxStep = rad(MAX_VEL_TURN_DEG) * dt;
-          if (Math.abs(dAng) > maxStep) {
-            const limited = oldAng + Math.sign(dAng) * maxStep;
-            vx = Math.cos(limited) * newSp;
-            vy = Math.sin(limited) * newSp;
-          }
-        }
-        return accelSpeed;
+      function setFrameMs(raw) {
+        const next = clamp(Number(raw), 1, 100);
+        if (!Number.isFinite(next)) return;
+        frameMs = next;
+        if (document.activeElement !== frameInput) frameInput.value = frameMs.toFixed(1);
       }
 
-      function step(dt) {
-        if (!running) return;
+      function stepFrame() {
         const wish = wishDir();
         const speed0 = Math.hypot(vx, vy);
         const velAng = speed0 > 1e-3 ? Math.atan2(vy, vx) : yaw;
@@ -1431,37 +3194,40 @@
         lastZone = "lock";
 
         if (wish) {
-          // 近静止时用「愿望相对镜头」显示夹角，避免假速度角造成误导
           const theta = speed0 > 1e-3
             ? deg(angDiff(wish.ang, velAng))
             : deg(angDiff(wish.ang, yaw));
           lastTheta = theta;
-          const control = airAccelCap(speed0);
-          const speedBefore = speed0;
-
-          // 用投影锁死，而不是写死 <80°：
-          // 高速 + 夹角够小 → 投影已满 → 按键无效（文档里的锁定锥）
-          // 低速/静止 → 投影不足 → 按 A 就会往左加速
-          const added = airAccelerate(wish.x, wish.y, control, dt);
-          const speedAfter = Math.hypot(vx, vy);
-
-          if (theta > 90.01) {
-            const brake = Math.min(0.85, (theta - 90) / 45) * 1.15 * dt;
-            vx *= Math.max(0, 1 - brake);
-            vy *= Math.max(0, 1 - brake);
-            lastZone = "brake";
-          } else if (added <= 1e-6) {
-            lastZone = "lock";
-          } else if (speedAfter > speedBefore + 0.05 || speedBefore < control) {
-            lastZone = "accel";
-          } else {
-            lastZone = "accel";
-          }
+          const cap = airAccelCap(speed0);
+          const proj = speed0 < 1e-6 ? 0 : vx * wish.x + vy * wish.y;
+          let add = 0;
+          if (proj < cap - 1e-6) add = Math.min(FRAME_ADD, cap - proj);
+          vx += wish.x * add;
+          vy += wish.y * add;
+          if (add <= 1e-6) lastZone = "lock";
+          else if (proj < -1e-6) lastZone = "brake";
+          else lastZone = "accel";
         }
 
-        // 世界位移；角色永远画在屏幕中心，靠网格滚动体现移动
+        const dt = frameMs / 1000;
         px += vx * dt * 0.55;
         py += vy * dt * 0.55;
+      }
+
+      function step(dt) {
+        if (!running) {
+          frameAcc = 0;
+          return;
+        }
+        frameAcc += dt;
+        const frameDt = frameMs / 1000;
+        let n = 0;
+        while (frameAcc >= frameDt && n < 8) {
+          stepFrame();
+          frameAcc -= frameDt;
+          n++;
+        }
+        if (n >= 8) frameAcc = 0;
       }
 
       // 世界方向 → 屏幕方向：镜头前永远朝画面上方
@@ -1605,11 +3371,12 @@
 
         // 加速窗口：相对速度矢量（已转换到镜头空间）
         const R = 100;
+        const lockA = lockAngleDeg(speed, airAccelCap(speed));
         for (const s of [-1, 1]) {
-          sector(ctx, cx, cy, R, velScreen + rad(s * 80), velScreen + rad(s * 90), "rgba(61,214,140,0.22)");
+          sector(ctx, cx, cy, R, velScreen + rad(s * lockA), velScreen + rad(s * 90), "rgba(61,214,140,0.22)");
         }
 
-        drawArrow(ctx, cx, cy, velScreen, Math.min(140, 48 + speed * 0.1), "#f0a030", 3, "速度矢量", 1);
+        drawArrow(ctx, cx, cy, velScreen, Math.max(28, (speed / 40) * 14), "#f0a030", 3, "速度 " + ms(speed) + " m/s", 1);
         drawArrow(ctx, cx, cy, faceScreen, 70, "#3ecfbf", 2.5, "镜头前", -1);
         ctx.globalAlpha = 0.65;
         drawArrow(ctx, cx, cy, rightScreen, 52, "#9ec5ff", 1.6, "右(D)", 1);
@@ -1653,7 +3420,7 @@
         ctx.fillText("镜头前 ↑", cx - 28, 36);
         ctx.fillStyle = "rgba(138,154,171,0.75)";
         ctx.font = "500 11px 'IBM Plex Mono', monospace";
-        ctx.fillText(`鼠标：浏览器宽 ${Math.round(yawTravelWidth())}px = 转 1 圈（看罗盘 N）`, 16, 44);
+        ctx.fillText(`鼠标锁定后可持续转向 · 位移 ${Math.round(yawTravelWidth())}px = 转 1 圈`, 16, 44);
 
         // HUD update
         if (lastTheta == null) {
@@ -1671,8 +3438,8 @@
           document.getElementById("sim-zone-stat").dataset.zone = lastZone;
           document.getElementById("sim-angle").textContent = lastTheta.toFixed(2) + "°";
         }
-        document.getElementById("sim-speed").textContent = speed.toFixed(2) + " u/s";
-        document.getElementById("sim-accel").textContent = airAccelCap(speed).toFixed(2) + " u/s";
+        document.getElementById("sim-speed").textContent = msLabel(speed);
+        document.getElementById("sim-accel").textContent = msLabel(airAccelCap(speed));
       }
 
       let last = performance.now();
@@ -1683,6 +3450,9 @@
         draw();
         requestAnimationFrame(loop);
       }
+      applyStartVelocity();
+      syncStartInputs();
+      frameInput.value = frameMs.toFixed(1);
       requestAnimationFrame(loop);
     })();
 
@@ -1702,7 +3472,7 @@
 
       function update() {
         const speed = +slider.value;
-        document.getElementById("turn-speed-label").textContent = speed;
+        document.getElementById("turn-speed-label").textContent = ms(speed);
         const r = rateFor(speed);
         document.getElementById("turn-rate").textContent = (r * 100).toFixed(2) + "%";
         let hint = "比键盘转向更快";
@@ -1758,9 +3528,9 @@
 
         ctx.fillStyle = "#8a9aab";
         ctx.font = "500 11px 'IBM Plex Mono', monospace";
-        ctx.fillText("80", pad, y0 + chartH + 18);
-        ctx.fillText("500 基准", bx - 28, y0 + chartH + 18);
-        ctx.fillText("900", pad + chartW - 20, y0 + chartH + 18);
+        ctx.fillText("2.00", pad, y0 + chartH + 18);
+        ctx.fillText("12.50 基准", bx - 36, y0 + chartH + 18);
+        ctx.fillText("22.50", pad + chartW - 28, y0 + chartH + 18);
         ctx.fillText("相对转速", pad, 18);
       }
 
@@ -1791,19 +3561,19 @@
 
       function update() {
         const speed = +speedEl.value;
-        document.getElementById("dash-speed-label").textContent = speed;
+        document.getElementById("dash-speed-label").textContent = ms(speed);
         let cap = +bucketEl.value;
         if (masteryEl.checked) cap = Math.round(cap * 1.3);
         const best = bestAngle(speed, cap);
         document.getElementById("dash-best").textContent = best.toFixed(2) + "°";
-        document.getElementById("dash-cap").textContent = Number(cap).toFixed(2) + " u/s";
+        document.getElementById("dash-cap").textContent = msLabel(cap);
 
         let verdict = "可斜冲提速";
         if (speed > cap * 0.8) {
           verdict = "同向冲刺会减速";
         }
         if (speed >= 800 && cap <= 732 * 1.01) {
-          verdict = "800+ 带阻力冲刺难提速";
+          verdict = "20.00 m/s+ 带阻力冲刺难提速";
         }
         document.getElementById("dash-verdict").textContent = verdict;
         draw(speed, cap, best);
@@ -1868,12 +3638,15 @@
       const tabs = [...document.querySelectorAll(".mode-tab")];
       const boards = {
         theory: document.getElementById("board-theory"),
+        demo: document.getElementById("board-demo"),
         practice: document.getElementById("board-practice"),
       };
       const subs = {
         theory: document.getElementById("sub-theory"),
+        demo: document.getElementById("sub-demo"),
         practice: document.getElementById("sub-practice"),
       };
+      const hashes = { theory: "#theory", demo: "#demo", practice: "#practice" };
 
       function setMode(mode, scrollTop = true) {
         tabs.forEach((t) => {
@@ -1892,7 +3665,7 @@
             : document.getElementById("mode-bar");
           target?.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        history.replaceState(null, "", mode === "practice" ? "#practice" : "#theory");
+        history.replaceState(null, "", hashes[mode] || "#theory");
       }
 
       tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
@@ -1903,7 +3676,8 @@
       // hash boot
       const hash = (location.hash || "").replace("#", "");
       if (hash === "practice" || hash === "sim" || hash === "drill") setMode("practice", false);
-      else if (hash === "theory" || hash === "vector" || hash === "window" || hash === "turn" || hash === "dash") setMode("theory", false);
+      else if (hash === "demo" || hash === "aim" || hash === "perfect" || hash === "turns" || hash === "turn" || hash === "dash") setMode("demo", false);
+      else if (hash === "theory" || hash === "notes") setMode("theory", false);
 
       // subnav active
       const allSub = [...document.querySelectorAll(".mode-sub a")];
