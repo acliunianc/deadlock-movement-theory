@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --anchor-offset: 5.5rem;
       --bg-0: #0c1014;
       --bg-1: #141a21;
       --bg-2: #1c2430;
@@ -396,8 +397,12 @@
     /* —— Sections —— */
     section {
       margin-bottom: 4.5rem;
-      scroll-margin-top: 3.5rem;
+      scroll-margin-top: var(--anchor-offset, 5.5rem);
       animation: fadeUp 0.6s ease both;
+    }
+
+    .board-intro {
+      scroll-margin-top: var(--anchor-offset, 5.5rem);
     }
 
     .sec-label {
@@ -755,6 +760,7 @@
     }
 
     .legend .l-best::before { background: #f0d27a; }
+    .legend .l-brake::before { background: rgba(255, 120, 120, 0.9); }
     .legend .l-mouse::before { background: #ff5c5c; }
 
     .play-row {
@@ -1026,6 +1032,7 @@
             <span class="l-wish">方向输入 / 下一帧补速</span>
             <span class="l-face">下一帧速度</span>
             <span class="l-best">最快加速角</span>
+            <span class="l-brake">减速区间</span>
           </div>
         </div>
         <div class="side">
@@ -1848,6 +1855,22 @@
         return deg(Math.acos(clamp((cap - STEP) / speed, -1, 1)));
       }
 
+      function drawBrakeZone(velAng) {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2 + 4;
+        const R = 148;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R - 1, velAng + Math.PI / 2, velAng + Math.PI * 1.5);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255, 107, 107, 0.20)";
+        ctx.fill();
+        ctx.restore();
+        const back = velAng + Math.PI;
+        tag("减速区间", cx + Math.cos(back) * 96, cy + Math.sin(back) * 96, "#ff8d8d");
+      }
+
       function drawBestRays(velAng, bestDeg) {
         const cx = canvas.width / 2;
         const cy = canvas.height / 2 + 4;
@@ -1910,6 +1933,8 @@
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = "#0a1016";
         ctx.fillRect(0, 0, w, h);
+
+        if (pred.speed > 1e-6) drawBrakeZone(pred.velAng);
 
         ctx.strokeStyle = "rgba(180,200,220,0.28)";
         ctx.lineWidth = 1.5;
@@ -3647,8 +3672,41 @@
         practice: document.getElementById("sub-practice"),
       };
       const hashes = { theory: "#theory", demo: "#demo", practice: "#practice" };
+      const sectionMode = {
+        notes: "theory",
+        aim: "demo",
+        perfect: "demo",
+        turns: "demo",
+        turn: "demo",
+        dash: "demo",
+        sim: "practice",
+        drill: "practice",
+      };
 
-      function setMode(mode, scrollTop = true) {
+      function pageTop(el) {
+        let top = 0;
+        let node = el;
+        while (node) {
+          top += node.offsetTop;
+          node = node.offsetParent;
+        }
+        return top;
+      }
+
+      function syncAnchorOffset() {
+        const bar = document.getElementById("mode-bar");
+        const offset = Math.ceil(bar.offsetHeight + 8);
+        document.documentElement.style.setProperty("--anchor-offset", offset + "px");
+        return offset;
+      }
+
+      function scrollBelowBar(el, behavior = "smooth") {
+        if (!el) return;
+        const top = pageTop(el) - syncAnchorOffset();
+        window.scrollTo({ top: Math.max(0, Math.round(top)), behavior });
+      }
+
+      function setMode(mode, scrollTop = true, hash = null) {
         tabs.forEach((t) => {
           const on = t.dataset.mode === mode;
           t.classList.toggle("active", on);
@@ -3659,25 +3717,50 @@
           subs[k].classList.toggle("is-on", k === mode);
         });
         if (mode !== "practice" && window.__pauseSim) window.__pauseSim();
+        syncAnchorOffset();
         if (scrollTop) {
-          const target = mode === "practice"
-            ? document.getElementById("sim-stage")
-            : document.getElementById("mode-bar");
-          target?.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (mode === "practice") {
+            document.getElementById("sim-stage")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            scrollBelowBar(boards[mode]);
+          }
         }
-        history.replaceState(null, "", hashes[mode] || "#theory");
+        history.replaceState(null, "", hash || hashes[mode] || "#theory");
       }
 
       tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
       document.querySelectorAll("[data-goto]").forEach((btn) => {
         btn.addEventListener("click", () => setMode(btn.dataset.goto));
       });
+      document.querySelectorAll(".mode-sub a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const id = (link.getAttribute("href") || "").replace("#", "");
+          const target = document.getElementById(id);
+          const mode = sectionMode[id];
+          if (!target || !mode) return;
+          e.preventDefault();
+          if (!boards[mode].classList.contains("is-on")) setMode(mode, false);
+          scrollBelowBar(target);
+          history.replaceState(null, "", "#" + id);
+        });
+      });
+      window.addEventListener("resize", syncAnchorOffset);
 
       // hash boot
       const hash = (location.hash || "").replace("#", "");
-      if (hash === "practice" || hash === "sim" || hash === "drill") setMode("practice", false);
-      else if (hash === "demo" || hash === "aim" || hash === "perfect" || hash === "turns" || hash === "turn" || hash === "dash") setMode("demo", false);
-      else if (hash === "theory" || hash === "notes") setMode("theory", false);
+      if (hash === "practice" || hash === "sim" || hash === "drill") setMode("practice", false, "#" + hash);
+      else if (hash === "demo" || hash === "aim" || hash === "perfect" || hash === "turns" || hash === "turn" || hash === "dash") setMode("demo", false, "#" + hash);
+      else if (hash === "theory" || hash === "notes") setMode("theory", false, "#" + hash);
+      else syncAnchorOffset();
+      function landHash() {
+        if (sectionMode[hash]) scrollBelowBar(document.getElementById(hash), "auto");
+        else if (hash === "theory" || hash === "demo") scrollBelowBar(boards[hash === "demo" ? "demo" : "theory"], "auto");
+      }
+      if (sectionMode[hash] || hash === "theory" || hash === "demo") {
+        requestAnimationFrame(landHash);
+        window.addEventListener("load", landHash);
+        setTimeout(landHash, 80);
+      }
 
       // subnav active
       const allSub = [...document.querySelectorAll(".mode-sub a")];
